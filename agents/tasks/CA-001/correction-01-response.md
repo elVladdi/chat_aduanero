@@ -12,7 +12,7 @@ Estado: entregada, pendiente de revalidación independiente. Sin fusionar.
 |---|---|---|
 | AUDCA001-01 | Resuelto por eliminación | Las tres dependencias ya no están en el árbol |
 | AUDCA001-02 | Resuelto | Obligaciones corregidas; composición y avisos de dist acreditados |
-| AUDCA001-03 | Identificación resuelta; confirmación pendiente | Navegadores identificados. Términos de Google no consultables desde este entorno |
+| AUDCA001-03 | Resuelto, con una reserva | Navegadores identificados y autorizados por Dirección para pruebas. Términos de Google no consultables desde este entorno |
 
 El cierre corresponde al auditor.
 
@@ -82,7 +82,7 @@ La prueba registra ahora producto y versión del ejecutable que lanza, no de los
 - Chrome for Testing: su archivo ABOUT indica copyright de Google y remite a chrome://terms. No se verificó si tiene condiciones específicas.
 - Windows y Chrome de CI: vienen en la imagen de GitHub. Las condiciones de GitHub Actions permiten su uso «to develop and test your application(s)».
 
-**Autoridad del uso:** el encargo CA-001, autorizado por Dirección, pide CI en Windows x64 y comprobación en navegador real (alcance, punto 5). Es uso de prueba, sin modificar ni redistribuir el navegador; no acredita autorización institucional.
+**Autoridad del uso:** el encargo CA-001, autorizado por Dirección, pide CI en Windows x64 y comprobación en navegador real (alcance, punto 5). Además, el 2026-12-23, en la sesión de Desarrollo, se preguntó a Dirección si autorizaba Google Chrome en la CI de GitHub y Chrome for Testing en el contenedor de desarrollo, solo para pruebas de CA-001. Respondió: «Sí, autorizo ambos navegadores solo para pruebas de CA-001». Es uso de prueba, sin modificar ni redistribuir el navegador; no acredita autorización institucional.
 
 ## Comprobaciones
 | Comprobación | Resultado |
@@ -98,6 +98,6 @@ La prueba registra ahora producto y versión del ejecutable que lanza, no de los
 - Límites de red, sandbox y dist confiable precisados en docs/fundamentos-web.md. El servidor y dts-resolver no se modificaron.
 
 ## Pendiente
-- Coordinación: encargar la revalidación.
-- Dirección: confirmar que autoriza ambos entornos de prueba y comprobar el arranque en su equipo.
+- Coordinación: registrar la autorización de navegadores en DECISIONS.md y encargar la revalidación.
+- Dirección: comprobar el arranque en su equipo.
 - CA-002 no se ha iniciado.
