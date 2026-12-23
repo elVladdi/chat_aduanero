@@ -17,3 +17,5 @@ Referencias vigentes: docs/requisitos.md y BACKLOG.md. Cada tarea autorizada ide
 | RNF-06 | Desde CA-001 y cada cambio de dependencia; CA-006 (Qwen/servicio), CA-009/010 (revisión de inventario y distribución) |
 
 La auditoría CHAT-001/002 del repositorio anterior solo acredita el alcance desktop histórico. No asignar sus pruebas ni dictámenes al nuevo frontend.
+
+CA-001 autorizada: agents/tasks/CA-001/prompt.md (CA001-AC01–07, RNF-01/03 parcial/05/06), authorization.md. Pendiente de implementación y evidencia; no acredita cobertura todavía.
