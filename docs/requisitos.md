@@ -24,5 +24,6 @@ Componente reutilizable de interfaz de conversación institucional, no un motor 
 | RNF-03 | Seguridad y privacidad desde el diseño; sin datos reales ni secretos; Markdown y archivos tratados como no confiables. |
 | RNF-04 | Configurabilidad y extensibilidad con cambios acotados; documentar contrato y compatibilidad. |
 | RNF-05 | Compilación reproducible, artefacto local, pruebas y documentación VMG; ejecución institucional sin Internet público. |
+| RNF-06 | Toda dependencia directa/transitiva, herramienta y recurso de terceros debe tener licencia verificada para su versión exacta, compatible con el uso previsto de desarrollo y uso institucional SUNAT, incluida modificación/distribución si procede; conservar evidencia y cumplir las obligaciones. No incorporar componentes sin licencia clara y compatible. Verificar también la variante del modelo y el servicio de inferencia de prueba. |
 
 No incluye backend/API del modelo, gestión de expedientes, evaluación documental, reglas aduaneras, RAG/OCR ni alteración del módulo SUNAT. No supone almacenamiento persistente, soporte streaming ni multiplexación de agentes simultáneos; se evaluarán si se requieren. Pendientes: versiones/navegadores, formato y autenticación API, límites de archivos, CSP, sesión, despliegue y disponibilidad de artefactos/dependencias.

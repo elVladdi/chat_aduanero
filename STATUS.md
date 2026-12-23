@@ -10,3 +10,5 @@ Fecha: 2026-12-23. Coordinación.
 - Pendientes institucionales: contrato REST, autenticación, navegador, políticas de seguridad, distribución offline, entorno autorizado y perfiles de integración. No se ha probado el componente.
 
 - Decisiones de Dirección CA-ADR-008/009: perfil vinculado automáticamente al módulo SUNAT y Qwen como modelo de prueba por defecto solo en desarrollo. Se añaden RF-14/15 y se separa la conexión de prueba CA-006 de la institucional CA-006B. Ninguna conexión implementada ni probada; variante y servicio Qwen, contrato y entorno pendientes. CA-001 continúa pendiente de autorización.
+
+- CA-ADR-010 de Dirección: licencias compatibles obligatorias para todas las dependencias. RNF-06 y estándares VMG actualizados; revisión previa y en cada cambio de versión, incluyendo transitivas, herramientas y modelo de prueba. No hay inventario validado aún: main no contiene dependencias.

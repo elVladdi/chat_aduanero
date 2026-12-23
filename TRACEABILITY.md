@@ -14,5 +14,6 @@ Referencias vigentes: docs/requisitos.md y BACKLOG.md. Cada tarea autorizada ide
 | RF-14 | CA-004/005/006/006B, CA-009/010 |
 | RF-15 | CA-004/005/006, CA-009 |
 | RNF-01–05 | Transversales según backlog y encargo |
+| RNF-06 | Desde CA-001 y cada cambio de dependencia; CA-006 (Qwen/servicio), CA-009/010 (revisión de inventario y distribución) |
 
 La auditoría CHAT-001/002 del repositorio anterior solo acredita el alcance desktop histórico. No asignar sus pruebas ni dictámenes al nuevo frontend.
