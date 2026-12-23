@@ -1,6 +1,6 @@
 # CA-001 — Corrección 01 de RNF-06
 
-Fecha: 2026-12-23. Coordinación: ChatGPT. Desarrollador asignado: Claude Code. Auditoría posterior independiente. Estado: encargo preparado, ejecutar únicamente tras autorización expresa de Dirección registrada por Coordinación. La autorización de uso restringido de MPL-2.0/CC-BY-4.0 es una decisión separada; consultar DECISIONS.md vigente antes de trabajar.
+Fecha: 2026-12-23. Coordinación: ChatGPT. Desarrollador asignado: Claude Code. Auditoría posterior independiente. Estado: AUTORIZADA expresamente por Dirección el 2026-12-23. Uso restringido MPL-2.0/CC-BY-4.0 ratificado en las condiciones de CA-ADR-011. Ver correction-01-authorization.md y DECISIONS.md vigentes antes de trabajar.
 
 ## Base y alcance
 
