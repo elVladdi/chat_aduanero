@@ -1,0 +1,48 @@
+/* =============================================================================
+ * PROYECTO       : Chat Aduanero
+ * ARCHIVO        : tsconfig.json
+ * COMPONENTE     : Configuración de TypeScript
+ * OBJETIVO       : Compilar la aplicación con comprobación estricta.
+ *
+ * AUTOR          : Vladmir Molleapasa
+ * DESARROLLO     : CLAUDE CODE
+ *
+ * FECHA CREACIÓN : 2026-12-23
+ * ÚLTIMA REVISIÓN: 2026-12-23
+ * VERSIÓN        : 0.1.0
+ *
+ * TAREA          : CA-001
+ * REQUERIMIENTOS : RNF-01, RNF-05
+ * EXPERIMENTO    : No aplica
+ *
+ * ENTRADAS       : src/main.ts y sus importaciones
+ * SALIDAS        : Opciones para @angular/build
+ * DEPENDENCIAS   : typescript; @angular/compiler-cli
+ * RESTRICCIONES  : No relajar las opciones estrictas
+ *
+ * HISTORIAL DE MODIFICACIONES
+ * -----------------------------------------------------------------------------
+ * Fecha       Versión   Autor        Descripción
+ * 2026-12-23  0.1.0     Claude Code  Creación inicial del componente.
+ * =============================================================================
+ */
+{
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "types": []
+  },
+  "angularCompilerOptions": {
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "files": ["src/main.ts"]
+}

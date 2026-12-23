@@ -1,0 +1,35 @@
+# =============================================================================
+# PROYECTO       : Chat Aduanero
+# ARCHIVO        : .gitignore
+# COMPONENTE     : Configuración de Git
+# OBJETIVO       : Excluir artefactos generados y configuración sensible.
+#
+# AUTOR          : Vladmir Molleapasa
+# DESARROLLO     : CLAUDE CODE
+#
+# FECHA CREACIÓN : 2026-12-23
+# ÚLTIMA REVISIÓN: 2026-12-23
+# VERSIÓN        : 0.1.0
+#
+# TAREA          : CA-001
+# REQUERIMIENTOS : RNF-03, RNF-05
+# EXPERIMENTO    : No aplica
+#
+# ENTRADAS       : Rutas del checkout
+# SALIDAS        : Rutas no versionadas
+# DEPENDENCIAS   : Git
+# RESTRICCIONES  : No sustituye la revisión previa a publicar
+#
+# HISTORIAL DE MODIFICACIONES
+# -----------------------------------------------------------------------------
+# Fecha       Versión   Autor        Descripción
+# 2026-12-23  0.1.0     Claude Code  Creación inicial del componente.
+# =============================================================================
+# Dependencias, compilación y caché de Angular
+node_modules/
+dist/
+.angular/
+# Variables locales que podrían contener secretos
+.env*
+# Registros de npm
+npm-debug.log*
