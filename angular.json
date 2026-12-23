@@ -19,7 +19,12 @@
             "tsConfig": "tsconfig.json",
             "outputPath": { "base": "dist", "browser": "" },
             "outputHashing": "all",
-            "extractLicenses": true
+            "extractLicenses": true,
+            "optimization": {
+              "scripts": true,
+              "styles": { "minify": true, "inlineCritical": false },
+              "fonts": false
+            }
           },
           "configurations": {
             "development": {

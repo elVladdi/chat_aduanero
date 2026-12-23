@@ -9,7 +9,7 @@
  *
  * FECHA CREACIÓN : 2026-12-23
  * ÚLTIMA REVISIÓN: 2026-12-23
- * VERSIÓN        : 0.1.0
+ * VERSIÓN        : 0.2.0
  *
  * TAREA          : CA-001
  * REQUERIMIENTOS : RNF-03, RNF-05, RNF-06
@@ -24,14 +24,16 @@
  * -----------------------------------------------------------------------------
  * Fecha       Versión   Autor        Descripción
  * 2026-12-23  0.1.0     Claude Code  Creación inicial del componente.
+ * 2026-12-23  0.2.0     Claude Code  Identifica navegador y compilación; limita --no-sandbox.
  * =============================================================================
  */
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { promisify } from 'node:util';
 
@@ -44,6 +46,7 @@ const NAVEGADORES = [
   '/usr/bin/google-chrome',
 ];
 
+const ejecutar = promisify(execFile);
 const respuestas = [];
 let servidor;
 let origen;
@@ -55,20 +58,45 @@ before(async () => {
 
 after(() => servidor.close());
 
-/** Abre la URL en un navegador sin ventana y devuelve el DOM ya renderizado. */
-async function obtenerDom(url) {
+/** Devuelve la ruta del primer navegador disponible, que es el que se ejecuta. */
+function seleccionarNavegador() {
   const navegador = NAVEGADORES.find((ruta) => ruta && existsSync(ruta));
   assert.ok(navegador, 'Se requiere Chrome o Edge; indique su ruta en NAVEGADOR');
+  return navegador;
+}
+
+/** Devuelve producto y versión del ejecutable, sin su ruta. */
+async function identificarNavegador(navegador) {
+  // En Windows, --version abre el navegador: se leen los datos del archivo.
+  const { stdout } =
+    process.platform === 'win32'
+      ? await ejecutar(
+          'powershell',
+          [
+            '-NoProfile',
+            '-Command',
+            '$v = (Get-Item -LiteralPath $env:EJECUTABLE).VersionInfo; "$($v.ProductName) $($v.ProductVersion)"',
+          ],
+          { env: { ...process.env, EJECUTABLE: navegador } },
+        )
+      : await ejecutar(navegador, ['--version']);
+  return `${stdout.trim()} (${basename(navegador)}, ${process.platform} ${process.arch})`;
+}
+
+/** Abre la URL en un navegador sin ventana y devuelve el DOM ya renderizado. */
+async function obtenerDom(navegador, url) {
+  // 1. PERFIL — temporal y vacío, para no usar datos del usuario.
   const perfil = await mkdtemp(join(tmpdir(), 'chat-aduanero-'));
   try {
-    const { stdout } = await promisify(execFile)(
+    // 2. EJECUCIÓN — carga la página y espera a que Angular la muestre.
+    const { stdout } = await ejecutar(
       navegador,
       [
         '--headless',
         '--disable-gpu',
         '--no-first-run',
-        // Chrome no admite su aislamiento cuando lo ejecuta root (contenedores).
-        ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []),
+        // Solo para contenedores aislados sin usuario propio; se habilita a mano.
+        ...(process.env.CONTENEDOR_AISLADO === '1' ? ['--no-sandbox'] : []),
         `--user-data-dir=${perfil}`,
         // Todo nombre de host falla: la página solo puede usar el servidor local.
         '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1',
@@ -80,20 +108,27 @@ async function obtenerDom(url) {
     );
     return stdout;
   } finally {
-    // En Windows el navegador puede tardar en liberar su perfil.
+    // 3. LIMPIEZA — en Windows el navegador puede tardar en liberar su perfil.
     await rm(perfil, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   }
 }
 
-test('el componente raíz se muestra en el navegador sin red externa', async () => {
-  const dom = await obtenerDom(`${origen}/`);
+test('el componente raíz se muestra en el navegador sin red externa', async (t) => {
+  const navegador = seleccionarNavegador();
+  t.diagnostic(`Navegador: ${await identificarNavegador(navegador)}`);
+  const dom = await obtenerDom(navegador, `${origen}/`);
   assert.match(dom, /<app-raiz[^>]*><h1>Chat Aduanero — entorno de desarrollo<\/h1><\/app-raiz>/);
   // Todo recurso solicitado existe en la compilación, incluido algún script.
   assert.ok(respuestas.some(({ ruta }) => ruta.endsWith('.js')));
   assert.deepEqual(respuestas.filter(({ estado }) => estado !== 200), []);
 });
 
-test('la compilación incluye los avisos de licencia de terceros', async () => {
+test('la compilación incluye los avisos de licencia de terceros', async (t) => {
+  // Las huellas vinculan el registro de la prueba con los archivos compilados.
+  for (const archivo of await readdir(new URL('../dist/', import.meta.url))) {
+    const contenido = await readFile(new URL(`../dist/${archivo}`, import.meta.url));
+    t.diagnostic(`SHA-256 ${createHash('sha256').update(contenido).digest('hex')} ${archivo}`);
+  }
   const avisos = await readFile(new URL('../dist/3rdpartylicenses.txt', import.meta.url), 'utf8');
   for (const paquete of ['@angular/core', '@angular/platform-browser', 'rxjs']) {
     assert.ok(avisos.includes(`Package: ${paquete}\n`), `Falta el aviso de ${paquete}`);
