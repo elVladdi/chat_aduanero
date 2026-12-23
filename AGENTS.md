@@ -1,6 +1,6 @@
 # Instrucciones obligatorias para agentes — Chat Aduanero
 
-Repositorio: elVladdi/chat_aduanero. Componente frontend web reutilizable para agentes de IA de módulos SUNAT. Dirección: VMG. Coordinación: ChatGPT. Desarrollo: Codex o Claude Code según encargo. Auditoría: GitHub Copilot o auditor independiente expresamente autorizado.
+Repositorio: elVladdi/chat_aduanero. Componente frontend web reutilizable para agentes de IA de módulos SUNAT. Dirección: VMG. Coordinación: ChatGPT. Desarrollo: Claude Code como preferente temporal; Codex como alternativa autorizada, según encargo. Auditoría: GitHub Copilot o auditor independiente expresamente autorizado.
 
 Antes de trabajar, leer AGENTS.md, PROTOCOL.md, CODING_STANDARDS.md, SECURITY.md, STATUS.md y el prompt asignado en gov/GOV-001-inicializacion; verificar rama y SHA. Consultar requisitos, arquitectura, decisiones y trazabilidad pertinentes. No iniciar tareas sin autorización ni ampliar alcance.
 
