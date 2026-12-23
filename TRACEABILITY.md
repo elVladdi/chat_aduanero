@@ -1,0 +1,16 @@
+# Trazabilidad de requisitos
+
+Referencias vigentes: docs/requisitos.md y BACKLOG.md. Cada tarea autorizada identifica RF/RNF, criterios, pruebas, SHA técnico, PR, dictamen y aprobación. No hay cobertura funcional acreditada todavía. La prueba de estructura (15 marcadores) no certifica arquitectura funcional.
+
+| Requisitos | Tareas previstas |
+|---|---|
+| RF-01–04 | CA-002, CA-004/005, CA-009 |
+| RF-05 | CA-004/005/006, CA-009 |
+| RF-06/07 | CA-002, CA-007, CA-009 |
+| RF-08/09 | CA-002, CA-008/009 |
+| RF-10/11 | CA-002, CA-004–006, CA-009 |
+| RF-12 | CA-004/005, CA-009 |
+| RF-13 | CA-003, CA-010 |
+| RNF-01–05 | Transversales según backlog y encargo |
+
+La auditoría CHAT-001/002 del repositorio anterior solo acredita el alcance desktop histórico. No asignar sus pruebas ni dictámenes al nuevo frontend.
