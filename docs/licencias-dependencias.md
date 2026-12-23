@@ -1,48 +1,54 @@
 # Inventario de licencias de terceros — RNF-06
 
-Fecha: 2026-12-23. Tarea CA-001. Elaborado por Desarrollo (Claude Code); pendiente de auditoría independiente. No es un dictamen jurídico.
+Fecha: 2026-12-23, revisado en la Corrección 01. Tarea CA-001. Elaborado por Desarrollo (Claude Code); pendiente de auditoría independiente. No es un dictamen jurídico.
 
-Árbol cubierto: package-lock.json del SHA técnico 72e7ab119bce866c59dd8eb5e3068ca4a23559a6 (SHA-256 7497683ce92fb4498d20af2a5d7427375bc5aec5f355c4d69396af71f41757cf). 389 entradas, 377 versiones distintas; incluye los binarios opcionales de todas las plataformas. En Windows x64 y Linux x64 se instalan 243.
+Árbol cubierto: package-lock.json del SHA técnico ac0930eb3f9cd53089d4d01245bbd1aa31f6c7e8 (SHA-256 fa56174aa85d986a9205803a1ca121233866807ab8048dad6a06a94a6914a954). 351 entradas, 337 versiones distintas; incluye los binarios opcionales de todas las plataformas. En Windows x64 y Linux x64 se instalan 222.
+
+El inventario anterior (389 entradas, SHA técnico 72e7ab1) se conserva en el historial de esta rama, commit 6a56dd6.
 
 ## Resultado
 | Licencia (SPDX) | Entradas | Uso, modificación y distribución | Obligación principal | Decisión |
 |---|---|---|---|---|
-| MIT | 336 | Permitidos | Conservar aviso y texto | Aceptada |
-| ISC | 15 | Permitidos | Conservar aviso | Aceptada |
-| Apache-2.0 | 10 | Permitidos | Conservar licencia y avisos; indicar cambios | Aceptada |
-| BSD-2-Clause, BSD-3-Clause | 12 | Permitidos | Conservar aviso; no usar nombres como aval | Aceptada |
-| Apache-2.0 AND BSD-3-Clause | 1 | Permitidos | Ambas anteriores | Aceptada |
+| MIT | 306 | Permitidos | Conservar aviso y texto | Aceptada |
+| ISC | 14 | Permitidos | Conservar aviso | Aceptada |
+| Apache-2.0 | 9 | Permitidos | Conservar licencia y avisos; indicar cambios | Aceptada |
+| BSD-2-Clause, BSD-3-Clause | 5 | Permitidos | Conservar aviso; no usar nombres como aval | Aceptada |
 | BlueOak-1.0.0 | 1 | Permitidos | Entregar texto o enlace | Aceptada |
-| 0BSD | 1 | Permitidos | Ninguna | Aceptada |
-| MPL-2.0 | 12 | Permitidos | Publicar los cambios a sus archivos si se distribuyen | **Aceptada por Dirección**, condicionada |
-| CC-BY-4.0 | 1 | Permitidos | Atribución | **Aceptada por Dirección**, condicionada |
+| 0BSD | 3 (tslib y dos alias a tslib) | Permitidos | Ninguna; se conservan sus textos | Aceptada |
+| MPL-2.0 | 12 | Permitidos | Al distribuir, incluso sin modificar: ver «Obligaciones de las licencias restringidas» | **Aceptada por Dirección**, condicionada |
+| CC-BY-4.0 | 1 | Permitidos | Al compartir: ver «Obligaciones de las licencias restringidas» | **Aceptada por Dirección**, condicionada |
 
 Ninguna entrada carece de licencia declarada.
 
-### Decisiones de Dirección (2026-12-23, en la sesión de Desarrollo)
+### Decisiones de Dirección (ratificadas el 2026-12-23, CA-ADR-011)
 - **lightningcss 1.33.0 y sus 11 binarios (MPL-2.0):** se eligió «Angular 22, aceptar MPL-2.0». Alternativa descartada: Angular 21, sin MPL-2.0, pero con soporte hasta 2027-06 y vulnerabilidades en npm audit.
 - **caniuse-lite 1.0.30001835 (CC-BY-4.0):** se eligió «Aceptar CC-BY-4.0». Atribución: datos de caniuse.com, https://github.com/browserslist/caniuse-lite.
-- **Condición de ambas:** solo como herramientas de compilación, sin modificar ni redistribuir. Copiar node_modules o una caché de npm a otra organización es redistribuir: requiere revisarlo antes.
+- **Condición de ambas:** solo como herramientas de compilación, sin modificar ni redistribuir. No autoriza trasladar node_modules ni una caché de npm.
 
-Coordinación debe registrar esta aceptación en DECISIONS.md.
+### Obligaciones de las licencias restringidas
+Se aplican solo si se distribuye el material; hoy no se distribuye.
+- **MPL-2.0** (secciones 3.1 a 3.4 de https://www.mozilla.org/en-US/MPL/2.0/): **aunque no se modifique**, quien distribuya el código cubierto debe mantenerlo bajo MPL-2.0, conservar los avisos y, si entrega binarios, informar cómo obtener su código fuente. Los archivos modificados siguen bajo MPL-2.0. No alcanza al resto del proyecto.
+- **CC-BY-4.0** (secciones 2 a 4 de https://creativecommons.org/licenses/by/4.0/legalcode.en): al compartir el material hay que atribuirlo según los avisos del proveedor, enlazar la licencia, indicar los cambios y no imponer restricciones adicionales.
 
 ## Qué se distribuye
-El resultado compilado (dist) contiene código de @angular/core, @angular/common, @angular/platform-browser (MIT) y rxjs (Apache-2.0). La compilación genera dist/3rdpartylicenses.txt con sus textos; **debe acompañar siempre al artefacto**. No se incluyen fuentes, iconos ni otros recursos de terceros.
+El resultado compilado (dist) contiene código de @angular/core, @angular/common, @angular/platform-browser (MIT) y rxjs (Apache-2.0), según los metadatos de compilación detallados en agents/tasks/CA-001/correction-01-response.md. No contiene material MPL-2.0 ni CC-BY-4.0. La compilación genera dist/3rdpartylicenses.txt con sus textos íntegros (copia exacta en agents/tasks/CA-001/correction-01-3rdpartylicenses.txt); **debe acompañar siempre al artefacto**. No se incluyen fuentes, iconos ni otros recursos de terceros.
 
 ## Método
 1. Se resolvió el árbol sin instalarlo (`npm install --package-lock-only --ignore-scripts`).
 2. Se descargó el tarball oficial de cada entrada desde registry.npmjs.org y se comprobó su integridad: 389 de 389 coinciden con el lockfile.
 3. Se comparó la licencia del package.json distribuido con la del lockfile: 389 de 389 coinciden.
 4. Se clasificó automáticamente el texto de licencia incluido y se revisaron a mano las discrepancias y menciones a licencias restrictivas.
-5. Solo después se instaló, con `npm ci --ignore-scripts`.
+5. Después se instaló con `npm ci --ignore-scripts`. Tres paquetes MIT se instalaron entonces sin tener acreditado su texto, contra RNF-06; la Corrección 01 los elimina.
+6. En la Corrección 01 se resolvió el nuevo árbol sin instalar, se comparó con el anterior y se acreditó el único paquete nuevo antes de instalarlo. Las demás versiones ya estaban verificadas; no se repitieron sus descargas.
+
+Los pasos 2 y 3 se refieren al árbol inicial de 389 entradas.
 
 | Evidencia | Entradas | Significado |
 |---|---|---|
-| texto en paquete | 248 | El tarball oficial contiene el texto, coherente con la licencia declarada |
-| repositorio (B) | 138 | El tarball solo la declara; el texto se comprobó en el repositorio oficial y la etiqueta de la versión |
-| solo declaración (C) | 3 | varint, postcss-media-query-parser y proxy-agent-negotiate: declaran MIT en el paquete oficial, pero no se localizó el texto completo. Solo desarrollo; no se distribuyen |
+| texto en paquete | 232 | El tarball oficial contiene el texto, coherente con la licencia declarada |
+| repositorio (B) | 119 | El tarball solo la declara; el texto se comprobó en el repositorio oficial y la etiqueta de la versión |
 
-Repositorios de la evidencia B: angular/angular v22.3.4, bufbuild/protobuf-es v2.17.0, evanw/esbuild v0.28.2, kriszyp/lmdb-js v3.5.9, kriszyp/msgpackr-extract v3.0.7, Brooooooklyn/nice v1.1.1, napi-rs/napi-rs (@napi-rs/wasm-runtime@1.2.7, que se usa también como evidencia de 1.2.6), oxc-project/oxc crates_v0.158.0, rolldown/rolldown v1.3.1 y v1.2.19, yuku-toolchain/yuku v0.27.0, sass/embedded-host-node 1.108.2.
+Repositorios de la evidencia B: angular/angular v22.3.4, evanw/esbuild v0.28.2, kriszyp/lmdb-js v3.5.9, kriszyp/msgpackr-extract v3.0.7, Brooooooklyn/nice v1.1.1, napi-rs/napi-rs @napi-rs/wasm-runtime@1.2.7 y [@napi-rs/wasm-runtime@1.2.6](https://github.com/napi-rs/napi-rs/blob/%40napi-rs/wasm-runtime%401.2.6/LICENSE) (esta última, localizada por Auditoría), oxc-project/oxc crates_v0.158.0, rolldown/rolldown v1.3.1 y v1.2.19, yuku-toolchain/yuku v0.27.0.
 
 Recuento reproducible desde la raíz técnica:
 
@@ -50,12 +56,23 @@ Recuento reproducible desde la raíz técnica:
 node -e 'const p=require("./package-lock.json").packages,c={};for(const [k,v] of Object.entries(p))if(k){const l=v.license??"SIN LICENCIA";c[l]=(c[l]??0)+1}console.table(c)'
 ~~~
 
+## Sustituciones (Corrección 01)
+`overrides` de package.json elimina tres dependencias cuyo texto de licencia no existe en ninguna fuente oficial localizada:
+
+| Eliminada | La introducía | Sustitución | Licencia |
+|---|---|---|---|
+| proxy-agent-negotiate 1.1.0 | https-proxy-agent 9.1.0 | https-proxy-agent 9.0.0, misma versión mayor | MIT, con LICENSE en el paquete (Copyright 2013 Nathan Rajlich) |
+| postcss-media-query-parser 0.2.3 | beasties 0.5.5 | beasties se sustituye por un alias a tslib 2.8.1 | 0BSD, ya acreditada |
+| varint 6.0.0 | sass-embedded 1.108.2 | sass-embedded se sustituye por un alias a tslib 2.8.1 | 0BSD, ya acreditada |
+
+El alias deja un paquete inocuo donde Angular espera una herramienta que este proyecto no usa. Consecuencias en docs/fundamentos-web.md.
+
 ## Revisión manual
 - **tslib:** su texto se parece a ISC, pero es 0BSD, como declara.
 - **lightningcss:** las menciones a GPL y LGPL son la cláusula de licencias secundarias propia de MPL-2.0.
 - **@modelcontextprotocol/core y server:** código Apache-2.0, con partes antiguas en MIT; su documentación es CC-BY-4.0. Solo desarrollo.
 - **lmdb:** incluye LMDB (OpenLDAP Public License 2.8, permisiva) y lz4. El aviso de lz4 menciona GPLv2 para archivos fuera de `lib`; el paquete solo contiene `lib`, que es BSD-2-Clause.
-- **rolldown, typescript y sass-embedded:** incluyen avisos de componentes integrados. Una búsqueda de términos no halló GPL, LGPL, AGPL, SSPL ni restricciones no comerciales; no se leyó cada aviso completo.
+- **rolldown y typescript:** incluyen avisos de componentes integrados. Una búsqueda de términos no halló GPL, LGPL, AGPL, SSPL ni restricciones no comerciales; no se leyó cada aviso completo.
 
 ## Herramientas fuera del lockfile
 | Herramienta | Versión | Licencia | Evidencia | Uso |
@@ -64,9 +81,11 @@ node -e 'const p=require("./package-lock.json").packages,c={};for(const [k,v] of
 | npm | 11.21.3 | Artistic-2.0 | https://github.com/npm/cli/blob/v11.21.3/LICENSE | Incluido en Node.js; sin modificar ni distribuir |
 | actions/checkout | v7.0.1, 3d3c42e5aac5ba805825da76410c181273ba90b1 | MIT | LICENSE del repositorio en ese SHA | CI |
 | actions/setup-node | v7.2.0, 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce | MIT | LICENSE del repositorio en ese SHA | CI |
-| Chrome o Edge | El instalado en cada equipo | Propietaria, condiciones de Google o Microsoft | No verificada | Ejecuta las pruebas; no se instala ni distribuye |
+| Google Chrome (CI) | 159.0.8154.59, Windows x64 | Propietaria, condiciones de Google | https://www.google.com/chrome/terms/, consultada por Auditoría | Ejecuta las pruebas; no se modifica ni distribuye |
+| Google Chrome for Testing (local) | 159.0.8154.112, Linux x64 | Propietaria; su archivo ABOUT remite a chrome://terms | Archivo ABOUT del navegador; términos no consultados directamente | Ejecuta las pruebas; no se modifica ni distribuye |
+| Windows Server 2025 (CI) | 10.0.26100, imagen windows-2025-vs2026 20261213.340.1 | Propietaria, facilitada por GitHub | Condiciones de GitHub Actions: https://github.com/github/docs/blob/main/content/site-policy/github-terms/github-terms-for-additional-products-and-features.md | Entorno de CI |
 
-**Pendiente:** Dirección debe confirmar que el navegador del equipo de desarrollo está autorizado institucionalmente. La licencia de Qwen no se ha evaluado; queda fuera de CA-001.
+**Pendiente:** el navegador del equipo de Dirección y el institucional se identificarán y autorizarán por separado. La licencia de Qwen no se ha evaluado; queda fuera de CA-001.
 
 ## Inventario completo
 Propósito: las filas «aplicación» son dependencias de ejecución declaradas; las filas «desarrollo» sirven para compilar o servir localmente. «Requerido por» indica qué paquete introduce cada transitiva. Condiciones y decisión: las de su licencia en la tabla Resultado. El enlace abre los metadatos oficiales de la versión exacta, con su tarball y repositorio.
@@ -98,7 +117,6 @@ Propósito: las filas «aplicación» son dependencias de ejecución declaradas;
 | [@babel/template](https://registry.npmjs.org/@babel/template/8.1.5) | 8.1.5 | transitiva | desarrollo | @babel/core, @babel/helpers y 1 más | MIT | texto en paquete |
 | [@babel/traverse](https://registry.npmjs.org/@babel/traverse/8.1.8) | 8.1.8 | transitiva | desarrollo | @babel/core | MIT | texto en paquete |
 | [@babel/types](https://registry.npmjs.org/@babel/types/8.1.8) | 8.1.8 | transitiva | desarrollo | @babel/core, @babel/generator y 4 más | MIT | texto en paquete |
-| [@bufbuild/protobuf](https://registry.npmjs.org/@bufbuild/protobuf/2.17.0) | 2.17.0 | transitiva | desarrollo | sass-embedded | (Apache-2.0 AND BSD-3-Clause) | repositorio (B) |
 | [@emnapi/core](https://registry.npmjs.org/@emnapi/core/2.0.0-alpha.6) | 2.0.0-alpha.6 | transitiva, opcional | desarrollo | @napi-rs/wasm-runtime, @oxc-parser/binding-wasm32-wasi y 1 más | MIT | texto en paquete |
 | [@emnapi/core](https://registry.npmjs.org/@emnapi/core/2.0.0-beta.2) | 2.0.0-beta.2 | transitiva, opcional | desarrollo | @napi-rs/wasm-runtime, @oxc-parser/binding-wasm32-wasi y 1 más | MIT | texto en paquete |
 | [@emnapi/runtime](https://registry.npmjs.org/@emnapi/runtime/2.0.0-alpha.6) | 2.0.0-alpha.6 | transitiva, opcional | desarrollo | @napi-rs/wasm-runtime, @oxc-parser/binding-wasm32-wasi y 1 más | MIT | texto en paquete |
@@ -277,8 +295,6 @@ Propósito: las filas «aplicación» son dependencias de ejecución declaradas;
 | [ansi-styles](https://registry.npmjs.org/ansi-styles/6.2.3) | 6.2.3 | transitiva | desarrollo | slice-ansi, wrap-ansi | MIT | texto en paquete |
 | [ansi-styles](https://registry.npmjs.org/ansi-styles/7.0.0) | 7.0.0 | transitiva | desarrollo | slice-ansi, wrap-ansi | MIT | texto en paquete |
 | [baseline-browser-mapping](https://registry.npmjs.org/baseline-browser-mapping/2.11.46) | 2.11.46 | transitiva | desarrollo | browserslist | Apache-2.0 | texto en paquete |
-| [beasties](https://registry.npmjs.org/beasties/0.5.5) | 0.5.5 | transitiva | desarrollo | @angular/build | Apache-2.0 | texto en paquete |
-| [boolbase](https://registry.npmjs.org/boolbase/2.0.0) | 2.0.0 | transitiva | desarrollo | css-select, nth-check | ISC | texto en paquete |
 | [browserslist](https://registry.npmjs.org/browserslist/4.30.0) | 4.30.0 | transitiva | desarrollo | @angular/build, @babel/helper-compilation-targets y 1 más | MIT | texto en paquete |
 | [buffer-from](https://registry.npmjs.org/buffer-from/1.1.2) | 1.1.2 | transitiva | desarrollo | source-map-support | MIT | texto en paquete |
 | [caniuse-lite](https://registry.npmjs.org/caniuse-lite/1.0.30001835) | 1.0.30001835 | transitiva | desarrollo | browserslist | CC-BY-4.0 | texto en paquete |
@@ -291,23 +307,15 @@ Propósito: las filas «aplicación» son dependencias de ejecución declaradas;
 | [cli-truncate](https://registry.npmjs.org/cli-truncate/6.2.1) | 6.2.1 | transitiva | desarrollo | listr2 | MIT | texto en paquete |
 | [cli-width](https://registry.npmjs.org/cli-width/4.1.0) | 4.1.0 | transitiva | desarrollo | @inquirer/core | ISC | texto en paquete |
 | [cliui](https://registry.npmjs.org/cliui/9.0.1) | 9.0.1 | transitiva | desarrollo | yargs | ISC | texto en paquete |
-| [colorjs.io](https://registry.npmjs.org/colorjs.io/0.7.1) | 0.7.1 | transitiva | desarrollo | sass-embedded | MIT | texto en paquete |
 | [convert-source-map](https://registry.npmjs.org/convert-source-map/1.9.0) | 1.9.0 | transitiva | desarrollo | @angular/compiler-cli, @babel/core | MIT | texto en paquete |
 | [convert-source-map](https://registry.npmjs.org/convert-source-map/2.0.0) | 2.0.0 | transitiva | desarrollo | @angular/compiler-cli, @babel/core | MIT | texto en paquete |
-| [css-select](https://registry.npmjs.org/css-select/7.0.0) | 7.0.0 | transitiva | desarrollo | beasties | BSD-2-Clause | texto en paquete |
-| [css-what](https://registry.npmjs.org/css-what/8.1.0) | 8.1.0 | transitiva | desarrollo | beasties, css-select | BSD-2-Clause | texto en paquete |
 | [debug](https://registry.npmjs.org/debug/4.4.3) | 4.4.3 | transitiva | desarrollo | https-proxy-agent | MIT | texto en paquete |
 | [detect-libc](https://registry.npmjs.org/detect-libc/2.1.2) | 2.1.2 | transitiva | desarrollo | @parcel/watcher, lightningcss y 1 más | Apache-2.0 | texto en paquete |
-| [dom-serializer](https://registry.npmjs.org/dom-serializer/3.2.0) | 3.2.0 | transitiva | desarrollo | beasties, domutils | MIT | texto en paquete |
-| [domelementtype](https://registry.npmjs.org/domelementtype/3.0.0) | 3.0.0 | transitiva | desarrollo | dom-serializer, domhandler y 2 más | BSD-2-Clause | texto en paquete |
-| [domhandler](https://registry.npmjs.org/domhandler/6.0.1) | 6.0.1 | transitiva | desarrollo | beasties, css-select y 3 más | BSD-2-Clause | texto en paquete |
-| [domutils](https://registry.npmjs.org/domutils/4.1.2) | 4.1.2 | transitiva | desarrollo | css-select, htmlparser2 | BSD-2-Clause | texto en paquete |
 | [dts-resolver](https://registry.npmjs.org/dts-resolver/3.0.0) | 3.0.0 | transitiva | desarrollo | rolldown-plugin-dts | MIT | texto en paquete |
 | [electron-to-chromium](https://registry.npmjs.org/electron-to-chromium/1.5.514) | 1.5.514 | transitiva | desarrollo | browserslist | ISC | texto en paquete |
 | [emoji-regex](https://registry.npmjs.org/emoji-regex/10.6.0) | 10.6.0 | transitiva | desarrollo | string-width | MIT | texto en paquete |
 | [empathic](https://registry.npmjs.org/empathic/2.1.0) | 2.1.0 | transitiva | desarrollo | @babel/core | MIT | texto en paquete |
-| [entities](https://registry.npmjs.org/entities/8.1.0) | 8.1.0 | transitiva | desarrollo | dom-serializer, htmlparser2 y 2 más | BSD-2-Clause | texto en paquete |
-| [entities](https://registry.npmjs.org/entities/9.0.0) | 9.0.0 | transitiva | desarrollo | dom-serializer, htmlparser2 y 2 más | BSD-2-Clause | texto en paquete |
+| [entities](https://registry.npmjs.org/entities/9.0.0) | 9.0.0 | transitiva | desarrollo | parse5, parse5-html-rewriting-stream | BSD-2-Clause | texto en paquete |
 | [environment](https://registry.npmjs.org/environment/1.1.0) | 1.1.0 | transitiva | desarrollo | ansi-escapes | MIT | texto en paquete |
 | [esbuild](https://registry.npmjs.org/esbuild/0.28.2) | 0.28.2 | transitiva | desarrollo | @angular/build, vite | MIT | texto en paquete |
 | [escalade](https://registry.npmjs.org/escalade/3.2.0) | 3.2.0 | transitiva | desarrollo | update-browserslist-db, yargs | MIT | texto en paquete |
@@ -323,12 +331,10 @@ Propósito: las filas «aplicación» son dependencias de ejecución declaradas;
 | [get-caller-file](https://registry.npmjs.org/get-caller-file/2.0.5) | 2.0.5 | transitiva | desarrollo | yargs | ISC | texto en paquete |
 | [get-east-asian-width](https://registry.npmjs.org/get-east-asian-width/1.7.0) | 1.7.0 | transitiva | desarrollo | is-fullwidth-code-point, string-width | MIT | texto en paquete |
 | [get-tsconfig](https://registry.npmjs.org/get-tsconfig/5.0.0-beta.6) | 5.0.0-beta.6 | transitiva | desarrollo | rolldown-plugin-dts | MIT | texto en paquete |
-| [has-flag](https://registry.npmjs.org/has-flag/4.0.0) | 4.0.0 | transitiva | desarrollo | supports-color | MIT | texto en paquete |
 | [hosted-git-info](https://registry.npmjs.org/hosted-git-info/10.1.1) | 10.1.1 | transitiva | desarrollo | npm-package-arg | ISC | texto en paquete |
-| [htmlparser2](https://registry.npmjs.org/htmlparser2/12.0.0) | 12.0.0 | transitiva | desarrollo | beasties | MIT | texto en paquete |
-| [https-proxy-agent](https://registry.npmjs.org/https-proxy-agent/9.1.0) | 9.1.0 | transitiva | desarrollo | @angular/build | MIT | texto en paquete |
+| [https-proxy-agent](https://registry.npmjs.org/https-proxy-agent/9.0.0) | 9.0.0 | transitiva | desarrollo | @angular/build | MIT | texto en paquete |
 | [iconv-lite](https://registry.npmjs.org/iconv-lite/0.7.3) | 0.7.3 | transitiva | desarrollo | @inquirer/external-editor | MIT | texto en paquete |
-| [immutable](https://registry.npmjs.org/immutable/5.2.1) | 5.2.1 | transitiva | desarrollo | sass, sass-embedded | MIT | texto en paquete |
+| [immutable](https://registry.npmjs.org/immutable/5.2.1) | 5.2.1 | transitiva | desarrollo | sass | MIT | texto en paquete |
 | [import-meta-resolve](https://registry.npmjs.org/import-meta-resolve/4.2.0) | 4.2.0 | transitiva | desarrollo | @babel/core | MIT | texto en paquete |
 | [is-extglob](https://registry.npmjs.org/is-extglob/2.1.1) | 2.1.1 | transitiva | desarrollo | is-glob | MIT | texto en paquete |
 | [is-fullwidth-code-point](https://registry.npmjs.org/is-fullwidth-code-point/5.1.0) | 5.1.0 | transitiva | desarrollo | slice-ansi | MIT | texto en paquete |
@@ -370,7 +376,6 @@ Propósito: las filas «aplicación» son dependencias de ejecución declaradas;
 | [node-gyp-build-optional-packages](https://registry.npmjs.org/node-gyp-build-optional-packages/5.2.2) | 5.2.2 | transitiva, opcional | desarrollo | lmdb, msgpackr-extract | MIT | texto en paquete |
 | [node-releases](https://registry.npmjs.org/node-releases/2.0.70) | 2.0.70 | transitiva | desarrollo | browserslist | MIT | texto en paquete |
 | [npm-package-arg](https://registry.npmjs.org/npm-package-arg/14.0.0) | 14.0.0 | transitiva | desarrollo | @angular/cli | ISC | texto en paquete |
-| [nth-check](https://registry.npmjs.org/nth-check/3.0.1) | 3.0.1 | transitiva | desarrollo | css-select | BSD-2-Clause | texto en paquete |
 | [obug](https://registry.npmjs.org/obug/3.0.0) | 3.0.0 | transitiva | desarrollo | @babel/core, @babel/traverse y 1 más | MIT | texto en paquete |
 | [onetime](https://registry.npmjs.org/onetime/7.0.0) | 7.0.0 | transitiva | desarrollo | restore-cursor | MIT | texto en paquete |
 | [ora](https://registry.npmjs.org/ora/10.0.0) | 10.0.0 | transitiva | desarrollo | @angular-devkit/schematics | MIT | texto en paquete |
@@ -379,14 +384,11 @@ Propósito: las filas «aplicación» son dependencias de ejecución declaradas;
 | [parse5](https://registry.npmjs.org/parse5/8.1.1) | 8.1.1 | transitiva | desarrollo | parse5-html-rewriting-stream, parse5-sax-parser | MIT | texto en paquete |
 | [parse5-html-rewriting-stream](https://registry.npmjs.org/parse5-html-rewriting-stream/8.1.1) | 8.1.1 | transitiva | desarrollo | @angular/build, @angular/cli | MIT | texto en paquete |
 | [parse5-sax-parser](https://registry.npmjs.org/parse5-sax-parser/8.0.1) | 8.0.1 | transitiva | desarrollo | parse5-html-rewriting-stream | MIT | texto en paquete |
-| [picocolors](https://registry.npmjs.org/picocolors/1.1.1) | 1.1.1 | transitiva | desarrollo | beasties, postcss y 1 más | ISC | texto en paquete |
+| [picocolors](https://registry.npmjs.org/picocolors/1.1.1) | 1.1.1 | transitiva | desarrollo | postcss, update-browserslist-db | ISC | texto en paquete |
 | [picomatch](https://registry.npmjs.org/picomatch/4.0.7) | 4.0.7 | transitiva | desarrollo | @angular-devkit/core, @angular/build y 4 más | MIT | texto en paquete |
 | [piscina](https://registry.npmjs.org/piscina/5.3.2) | 5.3.2 | transitiva | desarrollo | @angular/build | MIT | texto en paquete |
-| [postcss](https://registry.npmjs.org/postcss/8.5.35) | 8.5.35 | transitiva | desarrollo | @angular/build, beasties y 2 más | MIT | texto en paquete |
-| [postcss-media-query-parser](https://registry.npmjs.org/postcss-media-query-parser/0.2.3) | 0.2.3 | transitiva | desarrollo | beasties | MIT | solo declaración (C) |
-| [postcss-safe-parser](https://registry.npmjs.org/postcss-safe-parser/7.1.0) | 7.1.0 | transitiva | desarrollo | beasties | MIT | texto en paquete |
+| [postcss](https://registry.npmjs.org/postcss/8.5.35) | 8.5.35 | transitiva | desarrollo | @angular/build, vite | MIT | texto en paquete |
 | [proc-log](https://registry.npmjs.org/proc-log/7.0.0) | 7.0.0 | transitiva | desarrollo | npm-package-arg | ISC | texto en paquete |
-| [proxy-agent-negotiate](https://registry.npmjs.org/proxy-agent-negotiate/1.1.0) | 1.1.0 | transitiva | desarrollo | https-proxy-agent | MIT | solo declaración (C) |
 | [readdirp](https://registry.npmjs.org/readdirp/5.1.1) | 5.1.1 | transitiva | desarrollo | chokidar | MIT | texto en paquete |
 | [reflect-metadata](https://registry.npmjs.org/reflect-metadata/0.2.2) | 0.2.2 | transitiva | desarrollo | @angular/compiler-cli | Apache-2.0 | texto en paquete |
 | [require-from-string](https://registry.npmjs.org/require-from-string/2.0.2) | 2.0.2 | transitiva | desarrollo | ajv | MIT | texto en paquete |
@@ -395,28 +397,9 @@ Propósito: las filas «aplicación» son dependencias de ejecución declaradas;
 | [rolldown](https://registry.npmjs.org/rolldown/1.2.19) | 1.2.19 | transitiva | desarrollo | @angular/build, rolldown-plugin-dts y 1 más | MIT | texto en paquete |
 | [rolldown](https://registry.npmjs.org/rolldown/1.3.1) | 1.3.1 | transitiva | desarrollo | @angular/build, rolldown-plugin-dts y 1 más | MIT | texto en paquete |
 | [rolldown-plugin-dts](https://registry.npmjs.org/rolldown-plugin-dts/0.30.1) | 0.30.1 | transitiva | desarrollo | @angular/build | MIT | texto en paquete |
-| [rxjs](https://registry.npmjs.org/rxjs/7.8.2) | 7.8.2 | directa | aplicación | @angular-devkit/architect, @angular-devkit/core y 4 más | Apache-2.0 | texto en paquete |
+| [rxjs](https://registry.npmjs.org/rxjs/7.8.2) | 7.8.2 | directa | aplicación | @angular-devkit/architect, @angular-devkit/core y 3 más | Apache-2.0 | texto en paquete |
 | [safer-buffer](https://registry.npmjs.org/safer-buffer/2.1.2) | 2.1.2 | transitiva | desarrollo | iconv-lite | MIT | texto en paquete |
-| [sass](https://registry.npmjs.org/sass/1.108.2) | 1.108.2 | transitiva | desarrollo | @angular/build, sass-embedded-all-unknown y 2 más | MIT | texto en paquete |
-| [sass-embedded](https://registry.npmjs.org/sass-embedded/1.108.2) | 1.108.2 | transitiva | desarrollo | @angular/build, vite | MIT | texto en paquete |
-| [sass-embedded-all-unknown](https://registry.npmjs.org/sass-embedded-all-unknown/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-android-arm](https://registry.npmjs.org/sass-embedded-android-arm/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-android-arm64](https://registry.npmjs.org/sass-embedded-android-arm64/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-android-riscv64](https://registry.npmjs.org/sass-embedded-android-riscv64/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-android-x64](https://registry.npmjs.org/sass-embedded-android-x64/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-darwin-arm64](https://registry.npmjs.org/sass-embedded-darwin-arm64/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-darwin-x64](https://registry.npmjs.org/sass-embedded-darwin-x64/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-linux-arm](https://registry.npmjs.org/sass-embedded-linux-arm/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-linux-arm64](https://registry.npmjs.org/sass-embedded-linux-arm64/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-linux-musl-arm](https://registry.npmjs.org/sass-embedded-linux-musl-arm/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-linux-musl-arm64](https://registry.npmjs.org/sass-embedded-linux-musl-arm64/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-linux-musl-riscv64](https://registry.npmjs.org/sass-embedded-linux-musl-riscv64/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-linux-musl-x64](https://registry.npmjs.org/sass-embedded-linux-musl-x64/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-linux-riscv64](https://registry.npmjs.org/sass-embedded-linux-riscv64/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-linux-x64](https://registry.npmjs.org/sass-embedded-linux-x64/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-unknown-all](https://registry.npmjs.org/sass-embedded-unknown-all/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-win32-arm64](https://registry.npmjs.org/sass-embedded-win32-arm64/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
-| [sass-embedded-win32-x64](https://registry.npmjs.org/sass-embedded-win32-x64/1.108.2) | 1.108.2 | transitiva, opcional | desarrollo | sass-embedded | MIT | repositorio (B) |
+| [sass](https://registry.npmjs.org/sass/1.108.2) | 1.108.2 | transitiva | desarrollo | @angular/build, vite | MIT | texto en paquete |
 | [semver](https://registry.npmjs.org/semver/7.8.6) | 7.8.6 | transitiva | desarrollo | @angular/build, @angular/cli y 2 más | ISC | texto en paquete |
 | [signal-exit](https://registry.npmjs.org/signal-exit/4.1.0) | 4.1.0 | transitiva | desarrollo | @inquirer/core, restore-cursor | ISC | texto en paquete |
 | [slice-ansi](https://registry.npmjs.org/slice-ansi/10.0.1) | 10.0.1 | transitiva | desarrollo | cli-truncate, log-update | MIT | texto en paquete |
@@ -429,15 +412,11 @@ Propósito: las filas «aplicación» son dependencias de ejecución declaradas;
 | [string-width](https://registry.npmjs.org/string-width/7.2.0) | 7.2.0 | transitiva | desarrollo | cli-truncate, cliui y 5 más | MIT | texto en paquete |
 | [string-width](https://registry.npmjs.org/string-width/8.3.0) | 8.3.0 | transitiva | desarrollo | cli-truncate, cliui y 5 más | MIT | texto en paquete |
 | [strip-ansi](https://registry.npmjs.org/strip-ansi/7.2.0) | 7.2.0 | transitiva | desarrollo | cli-truncate, cliui y 3 más | MIT | texto en paquete |
-| [supports-color](https://registry.npmjs.org/supports-color/8.1.1) | 8.1.1 | transitiva | desarrollo | sass-embedded | MIT | texto en paquete |
-| [sync-child-process](https://registry.npmjs.org/sync-child-process/1.1.1) | 1.1.1 | transitiva | desarrollo | sass-embedded | MIT | texto en paquete |
-| [sync-message-port](https://registry.npmjs.org/sync-message-port/1.2.0) | 1.2.0 | transitiva | desarrollo | sync-child-process | MIT | texto en paquete |
 | [tinyglobby](https://registry.npmjs.org/tinyglobby/0.2.17) | 0.2.17 | transitiva | desarrollo | @angular/build, vite | MIT | texto en paquete |
 | [tslib](https://registry.npmjs.org/tslib/2.8.1) | 2.8.1 | directa | aplicación | @angular/build, @angular/common y 9 más | 0BSD | texto en paquete |
 | [typescript](https://registry.npmjs.org/typescript/6.0.3) | 6.0.3 | directa | desarrollo | @angular/build, @angular/compiler-cli y 2 más | Apache-2.0 | texto en paquete |
 | [update-browserslist-db](https://registry.npmjs.org/update-browserslist-db/1.4.0) | 1.4.0 | transitiva | desarrollo | browserslist | MIT | texto en paquete |
 | [validate-npm-package-name](https://registry.npmjs.org/validate-npm-package-name/8.0.0) | 8.0.0 | transitiva | desarrollo | npm-package-arg | ISC | texto en paquete |
-| [varint](https://registry.npmjs.org/varint/6.0.0) | 6.0.0 | transitiva | desarrollo | sass-embedded | MIT | solo declaración (C) |
 | [verkit](https://registry.npmjs.org/verkit/0.5.0) | 0.5.0 | transitiva | desarrollo | @babel/core, @babel/helper-compilation-targets | MIT | texto en paquete |
 | [vite](https://registry.npmjs.org/vite/8.3.8) | 8.3.8 | transitiva | desarrollo | @angular/build, @vitejs/plugin-basic-ssl | MIT | texto en paquete |
 | [weak-lru-cache](https://registry.npmjs.org/weak-lru-cache/1.2.3) | 1.2.3 | transitiva, opcional | desarrollo | lmdb | MIT | texto en paquete |
