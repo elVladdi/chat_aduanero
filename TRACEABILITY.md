@@ -19,3 +19,5 @@ Referencias vigentes: docs/requisitos.md y BACKLOG.md. Cada tarea autorizada ide
 La auditoría CHAT-001/002 del repositorio anterior solo acredita el alcance desktop histórico. No asignar sus pruebas ni dictámenes al nuevo frontend.
 
 CA-001 autorizada: agents/tasks/CA-001/prompt.md (CA001-AC01–07, RNF-01/03 parcial/05/06), authorization.md. Pendiente de implementación y evidencia; no acredita cobertura todavía.
+
+CA-001 — revalidación 2c68a10b0725711d3878efdcf44c662466206f25: CA001-AC01–07 técnicamente conformes dentro del alcance (observaciones no bloqueantes), RNF-06/AC05 cerrado sobre ac0930eb3f9cd53089d4d01245bbd1aa31f6c7e8; CI 3/3, inventario 351 entradas. RNF-01/03/05 en alcance inicial, no se acredita cobertura de RF funcionales o entrega SUNAT. Validación humana de arranque y aprobación de integración pendientes. OBSCA001-04 se rastrea a CA-002 (CSS convencional y verificación de build/arranque), y cualquier nueva composición/terceros a RNF-06.

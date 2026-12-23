@@ -5,7 +5,7 @@ Estado oficial en STATUS.md. IDs CA diferencian la línea web de los antecedente
 | ID | Dependencia | Trazabilidad | Estado |
 |---|---|---|---|
 | CA-GOV-001 | Migración | Gobierno | Base de trabajo habilitada |
-| CA-001 | CA-GOV-001 | RNF-01/05/06 | No conforme inicial (RNF-06); Corrección 01 entregada; pendiente revalidación |
+| CA-001 | CA-GOV-001 | RNF-01/05/06 | Conforme con observaciones; pendiente validación Dirección y aprobación de integración |
 | CA-002 | CA-001 | RF-01–04,06,08–10; RNF-02 | Pendiente |
 | CA-003 | CA-002 | RF-13; RNF-02/04/05 | Pendiente |
 | CA-004 | CA-003 | RF-02–05,11/12,14/15; RNF-01/04 | Pendiente |
@@ -22,3 +22,15 @@ Estándares VMG, seguridad y pruebas aplican desde CA-001. Deuda histórica de T
 CA-007/008 pueden comprobarse con un contrato de prueba y adaptadores simulados autorizados cuando la variante Qwen elegida no soporte algún tipo de adjunto. La transferencia/descarga real institucional queda sujeta al contrato de CA-006B; no atribuir capacidades a Qwen sin verificarlas.
 
 RNF-06 es transversal desde CA-001: inventario y evidencia de licencias por versión, revisión de dependencias directas y transitivas y cumplimiento de avisos de distribución. Toda incorporación o cambio de versión exige revalidación; CA-006 verifica también la licencia de la variante Qwen y servicio/herramienta elegidos. Incumplimientos bloquean la aceptación.
+
+## Observaciones no bloqueantes vigentes de CA-001 (revalidación 2c68a10)
+
+| ID | Seguimiento mínimo |
+|---|---|
+| OBSCA001-01 | Preferir usuario no privilegiado; excepción sandbox solo contenedor aislado autorizado; documentar comportamiento del wrapper externo. |
+| OBSCA001-02 | Precisar límites de red, archivos y dist confiable cuando se intervenga guía; servidor únicamente de pruebas. |
+| OBSCA001-03 | Vigilar dts-resolver obsoleta; no actualizar por obsolescencia aislada. |
+| OBSCA001-04 | Aliases a tslib temporales; CSS convencional sin Sass, inlineCritical false, fonts false, sin fuentes remotas; revisar los tres overrides antes de cambiar Angular/configuración o activar caminos afectados. CA-002 deberá probar build/arranque con CSS real y revisar composición/avisos del nuevo dist. |
+| OBSCA001-05 | Registrar fuentes oficiales y límites de términos/territorio/navegadores en próxima actualización del inventario; identificar y autorizar entorno/navegador nuevo antes de uso. |
+
+No se define tarea de corrección independiente para estas observaciones; no anticipar CA-002. La condición de uso solo compilación de CA-ADR-011 y el ámbito de CA-ADR-013 no se amplían.
