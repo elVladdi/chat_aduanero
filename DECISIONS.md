@@ -11,5 +11,7 @@ Fecha: 2026-12-23. Coordinación. Las decisiones históricas originales quedan e
 | CA-ADR-005 | Estructura convencional src/app con cuatro capas, sus subdirectorios y tests. Solo marcadores vacíos en main; ningún código ni dependencia autorizados aún. |
 | CA-ADR-006 | Reutilizar gobierno, VMG, roles y auditorías históricas; gobernanza permanente separada del entregable. Codex y Claude Code autorizados según asignación, Copilot o auditor independiente autorizado, Dirección aprueba. |
 | CA-ADR-007 | Usar IDs CA para la nueva línea web, sin trasladar conformidad técnica de CHAT-001/002. Roadmap pendiente de revisión, autorización individual antes de cada tarea. |
+| CA-ADR-008 | Dirección requiere seleccionar el agente/modelo conforme al módulo SUNAT donde se despliega. Configuración autorizada de módulo/perfil y resolución del modelo validada por el servicio institucional. Sin selección arbitraria de endpoint/modelo en el navegador. |
+| CA-ADR-009 | Dirección requiere conectar Qwen para las pruebas de desarrollo y utilizar el modelo de prueba por defecto en ese entorno. Se incorpora CA-006 para conexión real Qwen y CA-006B para contrato institucional. Variante/version, servicio (Ollama local propuesto), API y entorno pendientes de confirmación. No utilizar Qwen de prueba por fallback en producción. |
 
 Pendientes: API/autenticación, navegadores, CSP, orígenes, sesión, entorno de compilación offline, dependencias, límites, despliegue y política de persistencia. Las decisiones no acreditan aceptación funcional.
