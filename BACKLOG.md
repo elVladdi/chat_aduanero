@@ -5,7 +5,7 @@ Estado oficial en STATUS.md. IDs CA diferencian la línea web de los antecedente
 | ID | Dependencia | Trazabilidad | Estado |
 |---|---|---|---|
 | CA-GOV-001 | Migración | Gobierno | Base de trabajo habilitada |
-| CA-001 | CA-GOV-001 | RNF-01/05/06 | Conforme con observaciones en ac0930e; ajuste documental autónomo autorizado y pendiente revalidación/validación Dirección/aprobación |
+| CA-001 | CA-GOV-001 | RNF-01/05/06 | Conforme con observaciones en ac0930e; ajuste documental entregado (b6a7cd0), pendiente revalidación/validación Dirección/aprobación |
 | CA-002 | CA-001 | RF-01–04,06,08–10; RNF-02 | Pendiente |
 | CA-003 | CA-002 | RF-13; RNF-02/04/05 | Pendiente |
 | CA-004 | CA-003 | RF-02–05,11/12,14/15; RNF-01/04 | Pendiente |
@@ -34,3 +34,5 @@ RNF-06 es transversal desde CA-001: inventario y evidencia de licencias por vers
 | OBSCA001-05 | Registrar fuentes oficiales y límites de términos/territorio/navegadores en próxima actualización del inventario; identificar y autorizar entorno/navegador nuevo antes de uso. |
 
 No se define tarea de corrección independiente para estas observaciones; no anticipar CA-002. La condición de uso solo compilación de CA-ADR-011 y el ámbito de CA-ADR-013 no se amplían.
+
+Seguimiento propuesto para CA-010: revisar política de comentarios de autoría/historial del HTML compilado frente a documentación VMG en archivos fuente; eliminar comentarios no necesarios solo si Dirección autoriza el empaquetado correspondiente, manteniendo avisos/licencias requeridos. No modificar build ahora.
