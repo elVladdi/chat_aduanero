@@ -6,6 +6,33 @@ Fecha: 2026-12-23, revisado en la Corrección 01. Tarea CA-001. Elaborado por De
 
 El inventario anterior (389 entradas, SHA técnico 72e7ab1) se conserva en el historial de esta rama, commit 6a56dd6.
 
+## Actualización CA-002 (maqueta visual)
+
+Fecha: 2026-12-24 (UTC). SHA técnico 014fdc39b9d55d41d723eaea27faca90b5b8d5ef. Pendiente de auditoría.
+
+- **Dependencias:** sin cambios. package-lock.json conserva la huella indicada arriba (calculada con finales de línea LF); el inventario sigue siendo válido y no se repitió.
+- **Recursos nuevos:** ninguno de terceros. Los tres iconos y el CSS son originales; las fuentes son las instaladas en el sistema y no se distribuyen.
+- **Avisos:** dist/3rdpartylicenses.txt es idéntico al de CA-001, SHA-256 2209276d1da26bee8cb5c93f5a70e0d1a273775c865fb25ad8e150ef981ca9d4. Contiene íntegro el LICENSE de los cuatro paquetes incluidos.
+- **Material restringido:** ningún módulo de lightningcss ni caniuse-lite entre las 261 entradas analizadas, ni menciones en el JS. lightningcss y caniuse-lite siguen siendo solo herramientas de compilación.
+
+Composición de main-7CDXT7OX.js (140.029 bytes; compilación local en Windows x64, Node.js 24.24.0), según `npx ng build --stats-json`:
+
+| Origen | Bytes | Módulos con contenido | Licencia |
+|---|---|---|---|
+| @angular/core | 104.526 | 6 | MIT |
+| Código propio, con su CSS y plantillas | 14.189 | 6 | Propio |
+| @angular/platform-browser | 11.908 | 2 | MIT |
+| rxjs | 8.585 | 22 | Apache-2.0 |
+| @angular/common | 378 | 3 | MIT |
+| Código de unión de esbuild | 443 | — | Sin origen de terceros en los metadatos |
+
+Navegadores de prueba de CA-002, autorizados por Dirección en la sesión de Desarrollo solo para pruebas y capturas de esta tarea, sin modificar ni redistribuir:
+
+| Navegador | Versión | Entorno | Condiciones |
+|---|---|---|---|
+| Microsoft Edge | 159.0.4402.78 | Equipo de desarrollo, Windows 11 x64 (10.0.26300) | Propietarias. Según los [términos de Microsoft Edge](https://www.microsoft.com/en-us/edge/server/download), en Windows rige la licencia del sistema operativo. Consultados mediante un buscador, no leídos íntegros; también en edge://terms |
+| Google Chrome (CI) | La de la imagen de GitHub; la registra cada ejecución | windows-2025 x64 | Las ya descritas en «Herramientas fuera del lockfile» |
+
 ## Resultado
 | Licencia (SPDX) | Entradas | Uso, modificación y distribución | Obligación principal | Decisión |
 |---|---|---|---|---|
