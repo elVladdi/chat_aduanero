@@ -5,8 +5,8 @@ Estado oficial en STATUS.md. IDs CA diferencian la línea web de los antecedente
 | ID | Dependencia | Trazabilidad | Estado |
 |---|---|---|---|
 | CA-GOV-001 | Migración | Gobierno | Base de trabajo habilitada |
-| CA-001 | CA-GOV-001 | RNF-01/05/06 | Aprobada por Dirección (b6a7cd0); integración autorizada, pendiente ejecución |
-| CA-002 | CA-001 | RF-01–04,06,08–10; RNF-02 | Pendiente |
+| CA-001 | CA-GOV-001 | RNF-01/05/06 | Aprobada, integrada y cerrada (merge 3d1ac0b) |
+| CA-002 | CA-001 | RF-01–04,06,08–10; RNF-02 | Autorizada, asignada a Claude Code; pendiente desarrollo |
 | CA-003 | CA-002 | RF-13; RNF-02/04/05 | Pendiente |
 | CA-004 | CA-003 | RF-02–05,11/12,14/15; RNF-01/04 | Pendiente |
 | CA-005 | CA-004 | RF-02–05,10–12,14/15 | Pendiente |
