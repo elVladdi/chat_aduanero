@@ -1,0 +1,96 @@
+/* =============================================================================
+ * PROYECTO       : Chat Aduanero
+ * ARCHIVO        : demo.component.css
+ * COMPONENTE     : Presentación / página de demostración
+ * OBJETIVO       : Dar formato a la página anfitriona de ejemplo.
+ *
+ * AUTOR          : Vladmir Molleapasa
+ * DESARROLLO     : CLAUDE CODE
+ *
+ * FECHA CREACIÓN : 2026-12-24
+ * ÚLTIMA REVISIÓN: 2026-12-24
+ * VERSIÓN        : 0.1.0
+ *
+ * RESPONSABILIDAD: Presentar una página sobria sobre la que evaluar el chat.
+ *
+ * ENTRADAS       : Clases de demo.component.html
+ * SALIDAS        : Estilos globales de la página
+ * DEPENDENCIAS   : Ninguna
+ * RESTRICCIONES  : Solo fuentes del sistema. No debe contener estilos del chat
+ *
+ * HISTORIAL DE MODIFICACIONES
+ * -----------------------------------------------------------------------------
+ * Fecha       Versión   Autor        Descripción
+ * 2026-12-24  0.1.0     Claude Code  Creación inicial del componente.
+ * =============================================================================
+ */
+body {
+  margin: 0;
+  background: #eef1f1;
+  color: #1c2b30;
+  font: 16px/1.55 'Segoe UI', system-ui, sans-serif;
+}
+
+.demo {
+  max-width: 560px;
+  padding: 56px 24px 120px;
+  margin-left: clamp(0px, 7vw, 112px);
+}
+
+.demo-aviso {
+  margin: 0;
+  color: #4b5d63;
+}
+
+.demo h1 {
+  margin: 4px 0 12px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.demo h2 {
+  margin: 32px 0 8px;
+  font-size: 18px;
+}
+
+.demo dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0 0 32px;
+}
+
+.demo dd {
+  margin: 0;
+}
+
+.demo kbd {
+  padding: 1px 6px;
+  border: 1px solid #9fadb1;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+
+.demo label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.demo input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 360px;
+  padding: 8px 10px;
+  border: 1px solid #6f8086;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.demo-ayuda {
+  margin: 4px 0 0;
+  color: #4b5d63;
+  font-size: 14px;
+}

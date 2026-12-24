@@ -9,7 +9,7 @@
  *
  * FECHA CREACIÓN : 2026-12-23
  * ÚLTIMA REVISIÓN: 2026-12-24
- * VERSIÓN        : 0.1.1
+ * VERSIÓN        : 0.1.2
  *
  * RESPONSABILIDAD: Entregar la compilación tal como se generó, con una política
  *                  que impide cargar recursos externos. Lo usan las pruebas de
@@ -26,6 +26,7 @@
  * Fecha       Versión   Autor        Descripción
  * 2026-12-23  0.1.0     Claude Code  Creación inicial del componente.
  * 2026-12-24  0.1.1     Claude Code  Documentación autónoma; sin cambios funcionales.
+ * 2026-12-24  0.1.2     Claude Code  Admite los estilos que Angular inserta en la página.
  * =============================================================================
  */
 import { readFile } from 'node:fs/promises';
@@ -41,7 +42,10 @@ const TIPOS = {
   '.txt': 'text/plain; charset=utf-8',
 };
 // Content-Security-Policy: el navegador rechaza todo recurso ajeno a este origen, salvo el icono vacío.
-const POLITICA = "default-src 'self'; img-src 'self' data:";
+// Angular añade el CSS de cada componente en elementos <style>, que default-src bloquearía: se
+// admiten estilos en línea, pero no scripts. Un sistema que integre el chat con una política más
+// estricta deberá autorizar esos estilos, por ejemplo mediante un nonce.
+const POLITICA = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'";
 
 /**
  * Inicia el servidor en la interfaz local, inaccesible desde otros equipos.

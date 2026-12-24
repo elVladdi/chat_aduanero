@@ -1,0 +1,63 @@
+<!-- =============================================================================
+  PROYECTO       : Chat Aduanero
+  ARCHIVO        : chat.component.html
+  COMPONENTE     : Presentación / chat
+  OBJETIVO       : Definir la estructura del panel de conversación.
+
+  AUTOR          : Vladmir Molleapasa
+  DESARROLLO     : CLAUDE CODE
+
+  FECHA CREACIÓN : 2026-12-24
+  ÚLTIMA REVISIÓN: 2026-12-24
+  VERSIÓN        : 0.1.0
+
+  RESPONSABILIDAD: Mostrar el lanzador o el panel. El panel reúne encabezado,
+                   conversación y editor en ese orden de lectura y de teclado.
+
+  ENTRADAS       : Estado y borrador de chat.component.ts
+  SALIDAS        : Contenido del chat
+  DEPENDENCIAS   : app-lanzador, app-conversacion y app-editor
+  RESTRICCIONES  : Diálogo no modal: la página anfitriona sigue disponible y el
+                   foco puede salir del panel
+
+  HISTORIAL DE MODIFICACIONES
+  ·············································································
+  Fecha       Versión   Autor        Descripción
+  2026-12-24  0.1.0     Claude Code  Creación inicial del componente.
+  =============================================================================
+-->
+@if (estado() !== 'cerrado') {
+  <section
+    class="panel"
+    role="dialog"
+    aria-labelledby="chat-titulo"
+    aria-describedby="chat-estado"
+    [hidden]="estado() === 'minimizado'"
+    (keydown.escape)="alPulsarEscape($event)"
+  >
+    <header>
+      <h2 id="chat-titulo">{{ titulo() }}</h2>
+      <button type="button" aria-label="Minimizar chat" title="Minimizar" (click)="minimizar()">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 15h12" /></svg>
+      </button>
+      <button
+        type="button"
+        [attr.aria-label]="borrador() ? 'Cerrar chat y descartar borrador' : 'Cerrar chat'"
+        [title]="borrador() ? 'Cerrar y descartar borrador' : 'Cerrar'"
+        (click)="cerrar()"
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+    </header>
+    <p id="chat-estado" class="estado">Modo maqueta · sin conexión al modelo</p>
+    <app-conversacion [sugerencias]="sugerencias()" (elegida)="usarSugerencia($event)" />
+    <app-editor [(texto)]="borrador" />
+  </section>
+}
+@if (estado() !== 'abierto') {
+  <app-lanzador
+    [titulo]="titulo()"
+    [minimizado]="estado() === 'minimizado'"
+    (pulsado)="abrir()"
+  />
+}

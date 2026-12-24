@@ -1,0 +1,165 @@
+/* =============================================================================
+ * PROYECTO       : Chat Aduanero
+ * ARCHIVO        : chat.component.css
+ * COMPONENTE     : Presentación / chat
+ * OBJETIVO       : Dar formato al panel y fijar la paleta del chat.
+ *
+ * AUTOR          : Vladmir Molleapasa
+ * DESARROLLO     : CLAUDE CODE
+ *
+ * FECHA CREACIÓN : 2026-12-24
+ * ÚLTIMA REVISIÓN: 2026-12-24
+ * VERSIÓN        : 0.1.0
+ *
+ * RESPONSABILIDAD: Situar el panel sobre la página, adaptarlo al espacio
+ *                  disponible y declarar los colores que usan los componentes
+ *                  hijos.
+ *
+ * ENTRADAS       : Clases de chat.component.html
+ * SALIDAS        : Estilos aislados por Shadow DOM
+ * DEPENDENCIAS   : Ninguna
+ * RESTRICCIONES  : Medidas en px para no depender del tamaño de letra raíz de la
+ *                  página; el zoom del navegador sí las amplía
+ *
+ * HISTORIAL DE MODIFICACIONES
+ * -----------------------------------------------------------------------------
+ * Fecha       Versión   Autor        Descripción
+ * 2026-12-24  0.1.0     Claude Code  Creación inicial del componente.
+ * =============================================================================
+ */
+/* 1. LÍMITE CON LA PÁGINA: se anulan las propiedades que el chat heredaría. La página
+      sí puede dar estilo al propio elemento <app-chat>, incluso con reglas generales
+      como *; !important hace que aquí prevalezcan las del chat. */
+:host {
+  all: initial !important;
+  display: block !important;
+  color-scheme: light !important;
+  font: 15px/1.5 'Segoe UI', system-ui, sans-serif !important;
+  color: var(--chat-texto) !important;
+
+  --chat-principal: #1b5560;
+  --chat-principal-intenso: #123f48;
+  --chat-texto: #1c2b30;
+  --chat-texto-suave: #4b5d63;
+  --chat-superficie: #fff;
+  --chat-fondo: #f3f6f6;
+  --chat-borde: #ccd6d8;
+  --chat-borde-control: #6f8086;
+}
+
+/* 2. PANEL: solo la conversación crece y se desplaza; el resto queda visible. */
+.panel {
+  position: fixed;
+  z-index: 9999;
+  right: 24px;
+  bottom: 24px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  width: 420px;
+  height: min(700px, 100vh - 48px);
+  height: min(700px, 100dvh - 48px);
+  overflow: hidden;
+  border: 1px solid var(--chat-borde-control);
+  border-radius: 10px;
+  background: var(--chat-superficie);
+  box-shadow: 0 12px 32px rgb(18 45 52 / 22%);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+/* 3. ENCABEZADO Y ESTADO: estos selectores se limitan a header porque, en Shadow DOM,
+      los de este archivo alcanzan también a los componentes hijos. */
+header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 10px 10px 18px;
+  background: var(--chat-principal);
+  color: #fff;
+}
+
+header h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+header button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+header button:hover {
+  background: var(--chat-principal-intenso);
+}
+
+header button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+
+header svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.estado {
+  margin: 0;
+  padding: 6px 18px;
+  border-bottom: 1px solid #ecd9a8;
+  background: #fdf5df;
+  color: #654600;
+  font-size: 13px;
+}
+
+/* 4. PANTALLA ESTRECHA: el panel ocupa toda la ventana. */
+@media (max-width: 520px) {
+  .panel {
+    inset: 0;
+    width: auto;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+/* 5. POCA ALTURA (también con zoom alto): se desplaza el panel completo y el
+      encabezado permanece a la vista para poder minimizar o cerrar. */
+@media (max-height: 520px) {
+  .panel {
+    top: 0;
+    bottom: 0;
+    height: auto;
+    grid-template-rows: auto auto auto auto;
+    align-content: start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 0;
+  }
+
+  header {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+  }
+}

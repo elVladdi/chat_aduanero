@@ -1,0 +1,38 @@
+<!-- =============================================================================
+  PROYECTO       : Chat Aduanero
+  ARCHIVO        : conversacion.component.html
+  COMPONENTE     : Presentación / conversación
+  OBJETIVO       : Definir la bienvenida y la lista de sugerencias.
+
+  AUTOR          : Vladmir Molleapasa
+  DESARROLLO     : CLAUDE CODE
+
+  FECHA CREACIÓN : 2026-12-24
+  ÚLTIMA REVISIÓN: 2026-12-24
+  VERSIÓN        : 0.1.0
+
+  RESPONSABILIDAD: Explicar qué puede hacerse en la maqueta y ofrecer un botón
+                   por sugerencia.
+
+  ENTRADAS       : sugerencias
+  SALIDAS        : Contenido de la zona central
+  DEPENDENCIAS   : conversacion.component.ts
+  RESTRICCIONES  : Las sugerencias se identifican como ejemplos provisionales
+
+  HISTORIAL DE MODIFICACIONES
+  ·············································································
+  Fecha       Versión   Autor        Descripción
+  2026-12-24  0.1.0     Claude Code  Creación inicial del componente.
+  =============================================================================
+-->
+<h3>Prepare su consulta</h3>
+<p>Escriba abajo o parta de un ejemplo y edítelo. En esta maqueta la consulta no se envía.</p>
+
+<h4 id="chat-ejemplos">Ejemplos provisionales</h4>
+<ul aria-labelledby="chat-ejemplos">
+  @for (sugerencia of sugerencias(); track sugerencia.titulo) {
+    <li>
+      <button type="button" (click)="elegida.emit(sugerencia.texto)">{{ sugerencia.titulo }}</button>
+    </li>
+  }
+</ul>

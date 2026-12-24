@@ -1,0 +1,131 @@
+/* =============================================================================
+ * PROYECTO       : Chat Aduanero
+ * ARCHIVO        : editor.component.css
+ * COMPONENTE     : Presentación / editor
+ * OBJETIVO       : Dar formato al campo de consulta y sus controles.
+ *
+ * AUTOR          : Vladmir Molleapasa
+ * DESARROLLO     : CLAUDE CODE
+ *
+ * FECHA CREACIÓN : 2026-12-24
+ * ÚLTIMA REVISIÓN: 2026-12-24
+ * VERSIÓN        : 0.1.0
+ *
+ * RESPONSABILIDAD: Mantener legibles los controles, también deshabilitados, y
+ *                  limitar el crecimiento del campo.
+ *
+ * ENTRADAS       : Paleta declarada en chat.component.css
+ * SALIDAS        : Estilos del componente
+ * DEPENDENCIAS   : chat.component.css
+ * RESTRICCIONES  : Necesita estar dentro de <app-chat> para recibir la paleta
+ *
+ * HISTORIAL DE MODIFICACIONES
+ * -----------------------------------------------------------------------------
+ * Fecha       Versión   Autor        Descripción
+ * 2026-12-24  0.1.0     Claude Code  Creación inicial del componente.
+ * =============================================================================
+ */
+:host {
+  display: block;
+  padding: 12px 18px 14px;
+  border-top: 1px solid var(--chat-borde);
+  background: var(--chat-superficie);
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Crece con el texto donde el navegador admite field-sizing; si no, se desplaza. */
+textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  max-height: 168px;
+  padding: 8px 10px;
+  border: 1px solid var(--chat-borde-control);
+  border-radius: 6px;
+  background: var(--chat-superficie);
+  color: inherit;
+  font: inherit;
+  resize: none;
+  field-sizing: content;
+}
+
+textarea::placeholder {
+  color: var(--chat-texto-suave);
+  opacity: 1;
+}
+
+textarea:focus-visible {
+  border-color: var(--chat-principal);
+  outline: 2px solid var(--chat-principal);
+  outline-offset: 0;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* El grupo existe para lectores de pantalla; sus botones comparten fila con Enviar. */
+.archivos {
+  display: contents;
+}
+
+span {
+  flex: 1;
+  min-width: max-content;
+  color: var(--chat-texto-suave);
+  font-size: 14px;
+}
+
+button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--chat-borde-control);
+  border-radius: 6px;
+  background: var(--chat-superficie);
+  color: var(--chat-principal-intenso);
+  font: inherit;
+  font-size: 14px;
+}
+
+.enviar {
+  border-color: var(--chat-principal);
+  background: var(--chat-principal);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Deshabilitado: borde discontinuo y texto con contraste suficiente para leerse. */
+button:disabled {
+  border: 1px dashed var(--chat-borde-control);
+  background: var(--chat-fondo);
+  color: var(--chat-texto-suave);
+  cursor: not-allowed;
+}
+
+/* Pantalla estrecha: el estado de los archivos va encima y los botones en una fila. */
+@media (max-width: 520px) {
+  span {
+    flex-basis: 100%;
+  }
+
+  .enviar {
+    margin-left: auto;
+  }
+}
+
+p {
+  margin: 8px 0 0;
+  color: var(--chat-texto-suave);
+  font-size: 13px;
+}
