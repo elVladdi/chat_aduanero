@@ -14,3 +14,5 @@ Fecha: 2026-12-23. Coordinación.
 - CA-ADR-010 de Dirección: licencias compatibles obligatorias para todas las dependencias. RNF-06 y estándares VMG actualizados; revisión previa y en cada cambio de versión, incluyendo transitivas, herramientas y modelo de prueba. Inventario de CA-001 recibido, cobertura de entradas verificada; suficiencia de evidencia y obligaciones pendiente de auditoría. main no contiene dependencias.
 
 - CA-ADR-012: Dirección utilizará Claude Code por ahora como desarrollador preferente; Codex permanece alternativa autorizada. No implica aprobar la entrega, las licencias ni tareas siguientes.
+
+- CA-ADR-015: Dirección solicita documentación técnica autónoma, sin códigos/rutas de gobierno, y autoriza ajuste documental 01 de CA-001 antes de fusionar. Encargo agents/tasks/CA-001/documentation-01-prompt.md, asignado a Claude Code; candidato previo ac0930eb3f9cd53089d4d01245bbd1aa31f6c7e8 mantiene conformidad técnica de su SHA, no se revoca el dictamen RNF-06. Pendiente delta documental, revalidación focalizada, validación por Dirección y aprobación/fusión; no iniciar CA-002.

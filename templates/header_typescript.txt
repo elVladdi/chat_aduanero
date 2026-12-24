@@ -11,9 +11,7 @@
  * ÚLTIMA REVISIÓN: AAAA-MM-DD
  * VERSIÓN        : 0.1.0
  * 
- * TAREA          : <ID>
- * REQUERIMIENTOS : <RF/RNF o No aplica>
- * EXPERIMENTO    : <E o No aplica>
+ * RESPONSABILIDAD: <papel en el flujo y criterios técnicos en lenguaje natural>
  * 
  * ENTRADAS       : <entradas>
  * SALIDAS        : <salidas>
