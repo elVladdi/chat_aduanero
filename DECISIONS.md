@@ -1,6 +1,6 @@
 # Decisiones arquitectónicas y de gobierno
 
-Fecha: 2026-12-23. Coordinación. Las decisiones históricas originales quedan en archive/agente_duda_razonable/DECISIONS.md.
+Fecha: 2026-12-24. Coordinación. Las decisiones históricas originales quedan en archive/agente_duda_razonable/DECISIONS.md.
 
 | ID | Decisión / estado |
 |---|---|
@@ -19,5 +19,8 @@ Fecha: 2026-12-23. Coordinación. Las decisiones históricas originales quedan e
 | CA-ADR-013 | Dirección autorizó expresamente Google Chrome en CI GitHub y Chrome for Testing en contenedor de desarrollo, exclusivamente para pruebas CA-001: «Sí, autorizo ambos navegadores solo para pruebas de CA-001», según registro de Desarrollo en agents/tasks/CA-001/correction-01-response.md (a0ecf2e092eab080b39c28952c704d67a344c185). Sin modificación ni redistribución; no implica autorización institucional ni de navegadores de Dirección. AUDCA001-03 cerrado en revalidación 2c68a10 para esos usos específicos; incertidumbre residual territorial y de condiciones embebidas CfT no bloqueante en dicho alcance. Identificar y autorizar entorno/navegador nuevo antes de uso. |
 | CA-ADR-014 | Excepción técnica temporal de CA-001 acreditada por auditoría 2c68a10: overrides beasties/sass-embedded a tslib 2.8.1 y https-proxy-agent 9.0.0, no equivalentes funcionales; conservar versiones y opciones actuales, CSS convencional sin Sass, sin CSS crítico ni fuentes remotas. Revisar antes de cambiar Angular/configuración/activar caminos afectados. Exigir en CA-002 build y arranque real con CSS, actualizar avisos de la nueva composición. OBSCA001-04; no convierte solución temporal en decisión permanente ni autoriza CA-002. |
 | CA-ADR-015 | Dirección exige documentación técnica autónoma para otro desarrollador que no tendrá acceso a gobernanza. Encabezados, comentarios, contratos y guías técnicas explican responsabilidades y requisitos en lenguaje natural; eliminar referencias internas CA/RF/RNF/ADR/AUD/OBS, TAREA/EXPERIMENTO y rutas de gobierno de archivos técnicos. Trazabilidad queda en gobierno/registros de trabajo; no mezclar expedientes con entrega. Conservar estándar VMG, autoría y evidencia. Dirección autoriza ajuste exclusivamente documental de CA-001 antes de fusión; preservar lógica y dependencias auditadas, revalidar el diff sin nuevas pruebas manuales innecesarias. |
+
+| CA-ADR-016 | Según registro de Desarrollo en agents/tasks/CA-002/response.md, commit a4a486b, Dirección autorizó «Autorizo ambos» para Edge 159.0.4402.78 local y Chrome CI exclusivamente para pruebas y capturas CA-002, sin modificar ni redistribuir. CI identificó Chrome 159.0.8154.59; condiciones oficiales y alcance pendientes de auditoría. No extrapolar a otras tareas, equipo de Dirección ni despliegue institucional. |
+| CA-ADR-017 | Según el mismo registro, Dirección autorizó «Autorizo el ajuste» del servidor local de pruebas para estilos de Angular (style-src 'self' 'unsafe-inline'); no autoriza scripts en línea ni relajar política de seguridad del anfitrión institucional. Evaluar integración con CSP autorizada en CA-003; no iniciarla aún. |
 
 Pendientes: API/autenticación, navegadores, CSP, orígenes, sesión, entorno de compilación offline, dependencias, límites, despliegue y política de persistencia. Las decisiones no acreditan aceptación funcional.

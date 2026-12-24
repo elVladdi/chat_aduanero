@@ -6,7 +6,7 @@ Estado oficial en STATUS.md. IDs CA diferencian la línea web de los antecedente
 |---|---|---|---|
 | CA-GOV-001 | Migración | Gobierno | Base de trabajo habilitada |
 | CA-001 | CA-GOV-001 | RNF-01/05/06 | Aprobada, integrada y cerrada (merge 3d1ac0b) |
-| CA-002 | CA-001 | RF-01–04,06,08–10; RNF-02 | Autorizada, asignada a Claude Code; pendiente desarrollo |
+| CA-002 | CA-001 | RF-01–04,06,08–10; RNF-02 | Entregada, PR #2 y CI 15/15; pendiente auditoría y validación visual |
 | CA-003 | CA-002 | RF-13; RNF-02/04/05 | Pendiente |
 | CA-004 | CA-003 | RF-02–05,11/12,14/15; RNF-01/04 | Pendiente |
 | CA-005 | CA-004 | RF-02–05,10–12,14/15 | Pendiente |
@@ -33,6 +33,8 @@ RNF-06 es transversal desde CA-001: inventario y evidencia de licencias por vers
 | OBSCA001-04 | Aliases a tslib temporales; CSS convencional sin Sass, inlineCritical false, fonts false, sin fuentes remotas; revisar los tres overrides antes de cambiar Angular/configuración o activar caminos afectados. CA-002 deberá probar build/arranque con CSS real y revisar composición/avisos del nuevo dist. |
 | OBSCA001-05 | Registrar fuentes oficiales y límites de términos/territorio/navegadores en próxima actualización del inventario; identificar y autorizar entorno/navegador nuevo antes de uso. |
 
-No se define tarea de corrección independiente para estas observaciones; no anticipar CA-002. La condición de uso solo compilación de CA-ADR-011 y el ámbito de CA-ADR-013 no se amplían.
+No se define tarea de corrección independiente para estas observaciones; CA-002 reporta build con CSS real y avisos idénticos; su auditoría está pendiente. La condición de uso solo compilación de CA-ADR-011 y el ámbito de CA-ADR-013 no se amplían.
 
 Seguimiento propuesto para CA-010: revisar política de comentarios de autoría/historial del HTML compilado frente a documentación VMG en archivos fuente; eliminar comentarios no necesarios solo si Dirección autoriza el empaquetado correspondiente, manteniendo avisos/licencias requeridos. No modificar build ahora.
+
+Seguimiento para CA-003 (no iniciada): evaluar CSP del anfitrión y alternativa compatible con estilos de Angular sin relajar política institucional; revisar superposición/z-index. CA-ADR-017 se limita al servidor de pruebas de CA-002.
