@@ -1,0 +1,71 @@
+/* =============================================================================
+ * PROYECTO       : Chat Aduanero
+ * ARCHIVO        : lanzador.component.css
+ * COMPONENTE     : Presentación / lanzador
+ * OBJETIVO       : Dar formato al botón flotante.
+ *
+ * AUTOR          : Vladmir Molleapasa
+ * DESARROLLO     : CLAUDE CODE
+ *
+ * FECHA CREACIÓN : 2026-12-24
+ * ÚLTIMA REVISIÓN: 2026-12-24
+ * VERSIÓN        : 0.1.0
+ *
+ * RESPONSABILIDAD: Situarlo en la esquina inferior derecha, donde después aparece
+ *                  el panel.
+ *
+ * ENTRADAS       : Paleta declarada en chat.component.css
+ * SALIDAS        : Estilos del componente
+ * DEPENDENCIAS   : chat.component.css
+ * RESTRICCIONES  : Necesita estar dentro de <app-chat> para recibir la paleta
+ *
+ * HISTORIAL DE MODIFICACIONES
+ * -----------------------------------------------------------------------------
+ * Fecha       Versión   Autor        Descripción
+ * 2026-12-24  0.1.0     Claude Code  Creación inicial del componente.
+ * =============================================================================
+ */
+button {
+  position: fixed;
+  z-index: 9999;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 56px;
+  height: 56px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 28px;
+  background: var(--chat-principal);
+  box-shadow: 0 4px 14px rgb(18 45 52 / 28%);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--chat-principal-intenso);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--chat-principal);
+  outline-offset: 3px;
+}
+
+svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+span {
+  padding-right: 5px;
+}

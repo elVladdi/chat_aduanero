@@ -9,7 +9,7 @@
  *
  * FECHA CREACIÓN : 2026-12-23
  * ÚLTIMA REVISIÓN: 2026-12-24
- * VERSIÓN        : 0.1.1
+ * VERSIÓN        : 0.2.0
  *
  * RESPONSABILIDAD: Único lugar que conoce todas las capas y las conecta. No
  *                  contiene reglas de negocio ni elementos visuales.
@@ -24,6 +24,7 @@
  * Fecha       Versión   Autor        Descripción
  * 2026-12-23  0.1.0     Claude Code  Creación inicial del componente.
  * 2026-12-24  0.1.1     Claude Code  Documentación autónoma; sin cambios funcionales.
+ * 2026-12-24  0.2.0     Claude Code  Inicia la maqueta del chat en lugar del diagnóstico.
  * =============================================================================
  */
 /**
@@ -38,7 +39,9 @@
  * application las implementaciones concretas. Por ahora solo presentation tiene
  * código; las demás carpetas están reservadas.
  *
- * Flujo: index.html → main.ts → DiagnosticoComponent → texto en <app-raiz>.
+ * Flujo: index.html → main.ts → DemoComponent (página de ejemplo) → ChatComponent →
+ * lanzador, o panel con conversación y editor. Es una maqueta visual: no envía
+ * consultas ni lee archivos.
  *
  * Uso, con Node.js 24.15 o posterior de la rama 24:
  * - npm ci --ignore-scripts: instala las versiones exactas; requiere acceso a npm.
@@ -51,7 +54,7 @@
  */
 import { bootstrapApplication } from '@angular/platform-browser';
 
-import { DiagnosticoComponent } from './app/presentation/diagnostico.component';
+import { DemoComponent } from './app/presentation/demo.component';
 
 // Un fallo de arranque deja la página vacía: se informa en la consola local.
-bootstrapApplication(DiagnosticoComponent).catch((error: unknown) => console.error(error));
+bootstrapApplication(DemoComponent).catch((error: unknown) => console.error(error));

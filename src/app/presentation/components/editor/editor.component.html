@@ -1,0 +1,49 @@
+<!-- =============================================================================
+  PROYECTO       : Chat Aduanero
+  ARCHIVO        : editor.component.html
+  COMPONENTE     : Presentación / editor
+  OBJETIVO       : Definir el campo de consulta y sus controles.
+
+  AUTOR          : Vladmir Molleapasa
+  DESARROLLO     : CLAUDE CODE
+
+  FECHA CREACIÓN : 2026-12-24
+  ÚLTIMA REVISIÓN: 2026-12-24
+  VERSIÓN        : 0.1.0
+
+  RESPONSABILIDAD: Mostrar la disposición prevista del envío y de los archivos,
+                   con una explicación visible de lo que aún no funciona.
+
+  ENTRADAS       : texto
+  SALIDAS        : Texto editado
+  DEPENDENCIAS   : editor.component.ts
+  RESTRICCIONES  : Los tres botones usan el atributo disabled y no tienen acción
+                   asociada. Intro añade una línea
+
+  HISTORIAL DE MODIFICACIONES
+  ·············································································
+  Fecha       Versión   Autor        Descripción
+  2026-12-24  0.1.0     Claude Code  Creación inicial del componente.
+  =============================================================================
+-->
+<label for="chat-consulta">Su consulta</label>
+<textarea
+  #area
+  id="chat-consulta"
+  rows="3"
+  placeholder="Escriba su consulta"
+  aria-describedby="chat-limites"
+  [value]="texto()"
+  (input)="texto.set(area.value)"
+></textarea>
+
+<div class="acciones">
+  <div class="archivos" role="group" aria-label="Archivos">
+    <span>Sin archivos</span>
+    <button type="button" disabled aria-describedby="chat-limites">Adjuntar</button>
+    <button type="button" disabled aria-describedby="chat-limites">Descargar</button>
+  </div>
+  <button type="button" class="enviar" disabled aria-describedby="chat-limites">Enviar</button>
+</div>
+
+<p id="chat-limites">Adjuntar, descargar y enviar aún no están disponibles.</p>

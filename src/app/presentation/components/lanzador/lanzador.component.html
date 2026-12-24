@@ -1,0 +1,43 @@
+<!-- =============================================================================
+  PROYECTO       : Chat Aduanero
+  ARCHIVO        : lanzador.component.html
+  COMPONENTE     : Presentación / lanzador
+  OBJETIVO       : Definir el botón flotante del chat.
+
+  AUTOR          : Vladmir Molleapasa
+  DESARROLLO     : CLAUDE CODE
+
+  FECHA CREACIÓN : 2026-12-24
+  ÚLTIMA REVISIÓN: 2026-12-24
+  VERSIÓN        : 0.1.0
+
+  RESPONSABILIDAD: Mostrar un icono propio y, si hay un panel minimizado, el
+                   texto que lo indica.
+
+  ENTRADAS       : titulo y minimizado
+  SALIDAS        : Botón accesible
+  DEPENDENCIAS   : lanzador.component.ts
+  RESTRICCIONES  : El icono es un dibujo original, sin marcas de terceros
+
+  HISTORIAL DE MODIFICACIONES
+  ·············································································
+  Fecha       Versión   Autor        Descripción
+  2026-12-24  0.1.0     Claude Code  Creación inicial del componente.
+  =============================================================================
+-->
+<button
+  #boton
+  type="button"
+  aria-haspopup="dialog"
+  aria-expanded="false"
+  [attr.aria-label]="(minimizado() ? 'Restaurar chat: ' : 'Abrir chat: ') + titulo()"
+  [title]="minimizado() ? 'Restaurar chat' : 'Abrir chat'"
+  (click)="pulsado.emit()"
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5" />
+  </svg>
+  @if (minimizado()) {
+    <span>Restaurar chat</span>
+  }
+</button>
