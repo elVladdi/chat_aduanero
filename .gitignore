@@ -8,24 +8,25 @@
 # DESARROLLO     : CLAUDE CODE
 #
 # FECHA CREACIÓN : 2026-12-23
-# ÚLTIMA REVISIÓN: 2026-12-23
-# VERSIÓN        : 0.1.0
+# ÚLTIMA REVISIÓN: 2026-12-24
+# VERSIÓN        : 0.1.1
 #
-# TAREA          : CA-001
-# REQUERIMIENTOS : RNF-03, RNF-05
-# EXPERIMENTO    : No aplica
+# RESPONSABILIDAD: Mantener el repositorio limitado a fuentes: lo excluido se
+#                  regenera con npm o es propio de cada equipo.
 #
 # ENTRADAS       : Rutas del checkout
 # SALIDAS        : Rutas no versionadas
 # DEPENDENCIAS   : Git
-# RESTRICCIONES  : No sustituye la revisión previa a publicar
+# RESTRICCIONES  : No protege archivos ya versionados; revisar los cambios antes
+#                  de publicarlos
 #
 # HISTORIAL DE MODIFICACIONES
 # -----------------------------------------------------------------------------
 # Fecha       Versión   Autor        Descripción
 # 2026-12-23  0.1.0     Claude Code  Creación inicial del componente.
+# 2026-12-24  0.1.1     Claude Code  Documentación autónoma; sin cambios funcionales.
 # =============================================================================
-# Dependencias, compilación y caché de Angular
+# Dependencias (npm ci), resultado de compilar (npm run build) y caché de Angular
 node_modules/
 dist/
 .angular/

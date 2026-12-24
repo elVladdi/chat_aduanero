@@ -8,22 +8,42 @@
  * DESARROLLO     : CLAUDE CODE
  *
  * FECHA CREACIÓN : 2026-12-23
- * ÚLTIMA REVISIÓN: 2026-12-23
- * VERSIÓN        : 0.1.0
+ * ÚLTIMA REVISIÓN: 2026-12-24
+ * VERSIÓN        : 0.1.1
  *
- * TAREA          : CA-001
- * REQUERIMIENTOS : RNF-01, RNF-05
- * EXPERIMENTO    : No aplica
+ * RESPONSABILIDAD: Detectar al compilar errores de tipos en el código y en las
+ *                  plantillas de Angular. La usan npm start y npm run build.
  *
  * ENTRADAS       : src/main.ts y sus importaciones
  * SALIDAS        : Opciones para @angular/build
  * DEPENDENCIAS   : typescript; @angular/compiler-cli
  * RESTRICCIONES  : No relajar las opciones estrictas
  *
+ * CONFIGURACIÓN RELACIONADA (archivos que no admiten comentarios)
+ * -----------------------------------------------------------------------------
+ * angular.json
+ *   - outputPath: la compilación queda en dist, sin subcarpeta.
+ *   - extractLicenses: genera dist/3rdpartylicenses.txt con las licencias de los
+ *     terceros incluidos. Debe acompañar siempre a la compilación distribuida.
+ *   - inlineCritical y fonts, desactivados: no se inserta CSS en el HTML ni se
+ *     descargan fuentes de Internet al compilar.
+ *   - analytics, desactivado: Angular CLI no envía estadísticas de uso.
+ * package.json
+ *   - Versiones exactas: actualizar una exige regenerar package-lock.json con npm
+ *     y revisar las licencias de todo lo que cambie.
+ *   - overrides: evita tres dependencias indirectas que no incluyen el texto de
+ *     su licencia (postcss-media-query-parser, varint y proxy-agent-negotiate).
+ *       beasties → tslib: impide usar inlineCritical.
+ *       sass-embedded → tslib: impide usar Sass; los estilos se escriben en CSS.
+ *       https-proxy-agent 9.0.0: versión anterior a la que añade la tercera.
+ *     tslib solo ocupa su lugar, no los reemplaza: activar esas funciones detiene
+ *     la compilación. Revisar los tres al actualizar Angular.
+ *
  * HISTORIAL DE MODIFICACIONES
  * -----------------------------------------------------------------------------
  * Fecha       Versión   Autor        Descripción
  * 2026-12-23  0.1.0     Claude Code  Creación inicial del componente.
+ * 2026-12-24  0.1.1     Claude Code  Documentación autónoma; sin cambios funcionales.
  * =============================================================================
  */
 {

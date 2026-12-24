@@ -9,22 +9,23 @@
   DESARROLLO     : CLAUDE CODE
 
   FECHA CREACIÓN : 2026-12-23
-  ÚLTIMA REVISIÓN: 2026-12-23
-  VERSIÓN        : 0.1.0
+  ÚLTIMA REVISIÓN: 2026-12-24
+  VERSIÓN        : 0.1.1
 
-  TAREA          : CA-001
-  REQUERIMIENTOS : RNF-01, RNF-05
-  EXPERIMENTO    : No aplica
+  RESPONSABILIDAD: Página mínima para ejecutar el componente sin un sistema
+                   anfitrión. Angular CLI le añade los scripts compilados.
 
   ENTRADAS       : Recursos que inserta la compilación
   SALIDAS        : Página local
   DEPENDENCIAS   : src/main.ts
-  RESTRICCIONES  : Solo recursos locales; no es la página anfitriona institucional
+  RESTRICCIONES  : Solo recursos locales. No es la página del sistema que integrará
+                   el chat
 
   HISTORIAL DE MODIFICACIONES
   ·············································································
   Fecha       Versión   Autor        Descripción
   2026-12-23  0.1.0     Claude Code  Creación inicial del componente.
+  2026-12-24  0.1.1     Claude Code  Documentación autónoma; sin cambios funcionales.
   =============================================================================
 -->
 <html lang="es">
@@ -37,6 +38,7 @@
     <link rel="icon" href="data:," />
   </head>
   <body>
+    <!-- Angular muestra aquí el componente raíz que inicia src/main.ts. -->
     <app-raiz></app-raiz>
   </body>
 </html>

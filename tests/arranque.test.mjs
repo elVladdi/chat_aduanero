@@ -8,23 +8,28 @@
  * DESARROLLO     : CLAUDE CODE
  *
  * FECHA CREACIÓN : 2026-12-23
- * ÚLTIMA REVISIÓN: 2026-12-23
- * VERSIÓN        : 0.2.0
+ * ÚLTIMA REVISIÓN: 2026-12-24
+ * VERSIÓN        : 0.2.1
  *
- * TAREA          : CA-001
- * REQUERIMIENTOS : RNF-03, RNF-05, RNF-06
- * EXPERIMENTO    : No aplica
+ * RESPONSABILIDAD: Acreditar que la compilación arranca, usa solo recursos
+ *                  locales e incluye las licencias de terceros. Se ejecuta con
+ *                  npm test, que compila antes.
  *
- * ENTRADAS       : Carpeta dist; Chrome o Edge instalado (o variable NAVEGADOR)
- * SALIDAS        : Resultado de node:test
+ * ENTRADAS       : Carpeta dist; Chrome o Edge instalado. Variables opcionales:
+ *                  NAVEGADOR, ruta de otro ejecutable compatible;
+ *                  CONTENEDOR_AISLADO=1, desactiva el aislamiento de Chrome
+ * SALIDAS        : Resultado de node:test, navegador usado y huellas de dist
  * DEPENDENCIAS   : Biblioteca estándar de Node.js; servidor-estatico.mjs
- * RESTRICCIONES  : No acredita diseño, integración ni navegador institucional
+ * RESTRICCIONES  : No acredita diseño, integración en otro sistema ni otros
+ *                  navegadores. No ejecutar como root ni usar
+ *                  CONTENEDOR_AISLADO fuera de un contenedor de pruebas
  *
  * HISTORIAL DE MODIFICACIONES
  * -----------------------------------------------------------------------------
  * Fecha       Versión   Autor        Descripción
  * 2026-12-23  0.1.0     Claude Code  Creación inicial del componente.
  * 2026-12-23  0.2.0     Claude Code  Identifica navegador y compilación; limita --no-sandbox.
+ * 2026-12-24  0.2.1     Claude Code  Documentación autónoma; sin cambios funcionales.
  * =============================================================================
  */
 import assert from 'node:assert/strict';
@@ -39,6 +44,7 @@ import { promisify } from 'node:util';
 
 import { iniciarServidor } from './servidor-estatico.mjs';
 
+// Se usa el primero que exista; NAVEGADOR tiene prioridad.
 const NAVEGADORES = [
   process.env.NAVEGADOR,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -47,6 +53,7 @@ const NAVEGADORES = [
 ];
 
 const ejecutar = promisify(execFile);
+// Respuestas del servidor local, para comprobar qué recursos pidió la página.
 const respuestas = [];
 let servidor;
 let origen;
@@ -65,7 +72,7 @@ function seleccionarNavegador() {
   return navegador;
 }
 
-/** Devuelve producto y versión del ejecutable, sin su ruta. */
+/** Devuelve producto y versión del ejecutable, sin su ruta, que podría ser personal. */
 async function identificarNavegador(navegador) {
   // En Windows, --version abre el navegador: se leen los datos del archivo.
   const { stdout } =
@@ -83,7 +90,10 @@ async function identificarNavegador(navegador) {
   return `${stdout.trim()} (${basename(navegador)}, ${process.platform} ${process.arch})`;
 }
 
-/** Abre la URL en un navegador sin ventana y devuelve el DOM ya renderizado. */
+/**
+ * Abre la URL en un navegador sin ventana y devuelve el DOM ya renderizado.
+ * Falla si el navegador no termina en 60 segundos.
+ */
 async function obtenerDom(navegador, url) {
   // 1. PERFIL — temporal y vacío, para no usar datos del usuario.
   const perfil = await mkdtemp(join(tmpdir(), 'chat-aduanero-'));
@@ -98,7 +108,8 @@ async function obtenerDom(navegador, url) {
         // Solo para contenedores aislados sin usuario propio; se habilita a mano.
         ...(process.env.CONTENEDOR_AISLADO === '1' ? ['--no-sandbox'] : []),
         `--user-data-dir=${perfil}`,
-        // Todo nombre de host falla: la página solo puede usar el servidor local.
+        // Todo nombre de host falla, salvo el servidor local. No bloquea otras
+        // direcciones IP; en la página lo hace la política del servidor.
         '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1',
         '--virtual-time-budget=5000',
         '--dump-dom',
@@ -124,7 +135,8 @@ test('el componente raíz se muestra en el navegador sin red externa', async (t)
 });
 
 test('la compilación incluye los avisos de licencia de terceros', async (t) => {
-  // Las huellas vinculan el registro de la prueba con los archivos compilados.
+  // Las huellas permiten identificar después qué archivos se probaron. Se busca
+  // el nombre de cada paquete; el texto de su licencia no se compara.
   for (const archivo of await readdir(new URL('../dist/', import.meta.url))) {
     const contenido = await readFile(new URL(`../dist/${archivo}`, import.meta.url));
     t.diagnostic(`SHA-256 ${createHash('sha256').update(contenido).digest('hex')} ${archivo}`);
@@ -136,6 +148,7 @@ test('la compilación incluye los avisos de licencia de terceros', async (t) => 
 });
 
 test('el servidor local no entrega archivos ajenos a la compilación', async () => {
+  // La segunda ruta intenta salir de dist con una barra codificada (%2f).
   for (const ruta of ['/inexistente.js', '/..%2fpackage.json']) {
     assert.equal((await fetch(origen + ruta)).status, 404, ruta);
   }

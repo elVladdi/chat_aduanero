@@ -8,22 +8,23 @@
 # DESARROLLO     : CLAUDE CODE
 #
 # FECHA CREACIÓN : 2026-12-23
-# ÚLTIMA REVISIÓN: 2026-12-23
-# VERSIÓN        : 0.1.0
+# ÚLTIMA REVISIÓN: 2026-12-24
+# VERSIÓN        : 0.1.1
 #
-# TAREA          : CA-001
-# REQUERIMIENTOS : RNF-03, RNF-05, RNF-06
-# EXPERIMENTO    : No aplica
+# RESPONSABILIDAD: Comprobar cada propuesta de cambio hacia main en un equipo
+#                  limpio, con las versiones exactas de package-lock.json.
 #
 # ENTRADAS       : Commit de cabecera de la PR
 # SALIDAS        : Estado de CI y registro
 # DEPENDENCIAS   : actions/checkout y actions/setup-node, fijadas por SHA
-# RESTRICCIONES  : Sin secretos ni datos reales; permisos de solo lectura
+# RESTRICCIONES  : Sin secretos ni datos reales; permisos de solo lectura. No
+#                  publica ni despliega la compilación
 #
 # HISTORIAL DE MODIFICACIONES
 # -----------------------------------------------------------------------------
 # Fecha       Versión   Autor        Descripción
 # 2026-12-23  0.1.0     Claude Code  Creación inicial del componente.
+# 2026-12-24  0.1.1     Claude Code  Documentación autónoma; sin cambios funcionales.
 # =============================================================================
 name: CI
 
@@ -38,8 +39,9 @@ jobs:
   verificar:
     runs-on: windows-2025
     timeout-minutes: 15
+    # Un paso fallido detiene los siguientes y marca la propuesta como fallida.
     steps:
-      # Se prueba el commit candidato, no la fusión temporal que crea GitHub.
+      # Se prueba el commit propuesto, no la fusión temporal que crea GitHub.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
@@ -54,5 +56,6 @@ jobs:
       # Los scripts de instalación de terceros no son necesarios y se omiten.
       - name: Instalación desde el lockfile
         run: npm ci --ignore-scripts
+      # npm test compila en dist y abre el resultado en el Chrome de la imagen.
       - name: Compilación y pruebas
         run: npm test

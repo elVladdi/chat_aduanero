@@ -8,22 +8,24 @@
  * DESARROLLO     : CLAUDE CODE
  *
  * FECHA CREACIÓN : 2026-12-23
- * ÚLTIMA REVISIÓN: 2026-12-23
- * VERSIÓN        : 0.1.0
+ * ÚLTIMA REVISIÓN: 2026-12-24
+ * VERSIÓN        : 0.1.1
  *
- * TAREA          : CA-001
- * REQUERIMIENTOS : RNF-03, RNF-05
- * EXPERIMENTO    : No aplica
+ * RESPONSABILIDAD: Entregar la compilación tal como se generó, con una política
+ *                  que impide cargar recursos externos. Lo usan las pruebas de
+ *                  arranque y el comando npm run serve:dist.
  *
- * ENTRADAS       : Carpeta dist; puerto opcional en la variable PORT
+ * ENTRADAS       : Carpeta dist; puerto opcional en la variable PORT (4300)
  * SALIDAS        : Servidor HTTP en 127.0.0.1
  * DEPENDENCIAS   : Biblioteca estándar de Node.js
- * RESTRICCIONES  : Solo desarrollo y pruebas; no es un servidor institucional
+ * RESTRICCIONES  : Solo desarrollo y pruebas, no producción. Supone que dist procede
+ *                  de esta compilación: seguiría enlaces simbólicos añadidos
  *
  * HISTORIAL DE MODIFICACIONES
  * -----------------------------------------------------------------------------
  * Fecha       Versión   Autor        Descripción
  * 2026-12-23  0.1.0     Claude Code  Creación inicial del componente.
+ * 2026-12-24  0.1.1     Claude Code  Documentación autónoma; sin cambios funcionales.
  * =============================================================================
  */
 import { readFile } from 'node:fs/promises';
@@ -38,11 +40,14 @@ const TIPOS = {
   '.css': 'text/css; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
 };
-// El navegador rechaza todo recurso ajeno a este origen, salvo el icono vacío.
+// Content-Security-Policy: el navegador rechaza todo recurso ajeno a este origen, salvo el icono vacío.
 const POLITICA = "default-src 'self'; img-src 'self' data:";
 
 /**
- * Inicia el servidor en la interfaz local.
+ * Inicia el servidor en la interfaz local, inaccesible desde otros equipos.
+ *
+ * Responde 200 con el archivo o 404 si no existe o la ruta no es válida. Quien lo
+ * invoca debe cerrarlo con close(). La promesa se rechaza si el puerto está ocupado.
  * @param {number} puerto 0 para que el sistema asigne uno libre.
  * @param {(estado: number, ruta: string) => void} registrar aviso de cada respuesta.
  * @returns {Promise<import('node:http').Server>} servidor ya a la escucha.
@@ -53,7 +58,7 @@ export async function iniciarServidor(puerto, registrar = () => {}) {
     let contenido = '';
     let tipo = 'text/plain; charset=utf-8';
     try {
-      // 1. VALIDACIÓN DE RUTA — nada fuera de dist es accesible.
+      // 1. VALIDACIÓN DE RUTA — se rechaza la que, ya resuelta, sale de dist.
       const { pathname } = new URL(solicitud.url ?? '/', 'http://local');
       const relativa = decodeURIComponent(pathname === '/' ? '/index.html' : pathname);
       const archivo = resolve(RAIZ, `.${relativa}`);
