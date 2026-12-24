@@ -1,0 +1,35 @@
+{
+  "name": "chat-aduanero",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Componente web de chat reutilizable para agentes de IA de módulos institucionales.",
+  "author": "Vladmir Molleapasa",
+  "engines": {
+    "node": "^24.15.0"
+  },
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "serve:dist": "node tests/servidor-estatico.mjs",
+    "test": "ng build && node --test tests/arranque.test.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
+    "typescript": "6.0.3"
+  },
+  "overrides": {
+    "beasties": "npm:tslib@2.8.1",
+    "https-proxy-agent": "9.0.0",
+    "sass-embedded": "npm:tslib@2.8.1"
+  }
+}
